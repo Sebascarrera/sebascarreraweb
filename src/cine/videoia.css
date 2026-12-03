@@ -1,0 +1,43 @@
+/* ===== Escena 06 Video con IA ===== */
+.cine #s2c{z-index:7;height:auto}
+.cine #s2c .stage{position:relative;height:auto;overflow:hidden;padding:calc(112px + env(safe-area-inset-top,0px)) 0 calc(40svh + 56px)}
+.cine #s2c .top{position:absolute}
+.cine #s2c .sh{position:relative;left:auto;right:auto;top:auto;margin:0 var(--gutr) 22px var(--gut);font-size:clamp(28px,min(4.6vw,7svh),80px)}
+.cine .vib{position:relative;z-index:2;margin:0 var(--gutr) 0 var(--gut);display:flex;flex-direction:column;gap:clamp(18px,3svh,30px)}
+.cine .vii{margin:0;color:var(--mut);max-width:62ch;font-size:clamp(14px,1.2vw,17px)}
+.cine .vit{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.cine .vit ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cine .vit li{font:600 11px Archivo,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(0,212,200,.4);border-radius:999px;padding:6px 12px}
+.cine .vig{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(20px,3.4vw,56px);align-items:start}
+.cine .vil{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cine .vib1{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:14px 0;border-top:1px solid var(--line);opacity:.5;transition:opacity .3s,border-color .3s}
+.cine .vil li:last-child .vib1{border-bottom:1px solid var(--line)}
+.cine .vib1:hover{opacity:.85}.cine .vib1.on{opacity:1;border-top-color:var(--acc)}
+.cine .vib1:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cine .vib1 em{grid-row:1/3;font:700 12px Archivo,sans-serif;font-style:normal;letter-spacing:.2em;color:var(--mut);padding-top:5px}
+.cine .vib1.on em{color:var(--acc)}
+.cine .vib1 b{font:900 clamp(18px,1.8vw,26px)/1.05 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
+.cine .vib1 small{color:var(--mut);font-size:12px;letter-spacing:.04em;margin-top:4px}
+.cine .vip{min-width:0;display:flex;flex-direction:column;gap:16px}
+.cine .viv{position:relative;width:100%;max-height:68svh;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(0,212,200,.4);box-shadow:0 30px 100px rgba(0,212,200,.15)}
+.cine .viv.por{width:auto;height:min(68svh,640px);margin:0 auto}
+.cine .viv video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.cine .vic{display:flex;flex-direction:column;gap:8px}
+.cine .vic h3{margin:0;font:800 clamp(16px,1.5vw,22px)/1.2 Archivo,sans-serif}
+.cine .vic p{margin:0;color:var(--mut);max-width:62ch;font-size:clamp(13px,1.1vw,15px)}
+.cine .vic .jtag{align-self:flex-start;font:600 10px Archivo,Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(0,212,200,.4);border-radius:999px;padding:5px 10px}
+.cine .vch{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.cine .vch>div{display:flex;flex-wrap:wrap;gap:8px}
+.cine .vc{font:500 13px Inter,sans-serif;color:var(--fg);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cine .vc span{font:700 10px Archivo,sans-serif;color:var(--acc)}
+.cine .vc.on{border-color:var(--acc);background:rgba(0,212,200,.14)}
+@media(max-width:760px){
+.cine #s2c .stage{padding:96px 0 56px;overflow:visible}
+.cine #s2c .top{display:none}
+.cine .vig{grid-template-columns:1fr}
+.cine .vil{flex-direction:row;overflow-x:auto;gap:18px;scroll-snap-type:x mandatory;padding-bottom:6px}
+.cine .vil li{flex:none;width:min(66vw,260px);scroll-snap-align:start}
+.cine .vib1{border-bottom:1px solid var(--line);align-content:start}
+.cine .viv.por{height:min(70svh,560px)}
+}
+.cine.calm #s2c .stage{padding:96px 0 56px;overflow:visible}

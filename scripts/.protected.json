@@ -80,6 +80,30 @@
  "src/assets/projects/gogo-racing.webp": {
   "bytes": 42328
  },
+ "src/assets/projects/ia-museo-chico.webp": {
+  "bytes": 83286
+ },
+ "src/assets/projects/ia-porvenir-control-accesos.webp": {
+  "bytes": 21776
+ },
+ "src/assets/projects/ia-porvenir-ingenieria-social.webp": {
+  "bytes": 31090
+ },
+ "src/assets/projects/ia-porvenir-malware.webp": {
+  "bytes": 34808
+ },
+ "src/assets/projects/ia-porvenir-reportar-ataques.webp": {
+  "bytes": 26380
+ },
+ "src/assets/projects/ia-porvenir-spyware.webp": {
+  "bytes": 29696
+ },
+ "src/assets/projects/ia-ramon-serie.webp": {
+  "bytes": 91132
+ },
+ "src/assets/projects/ia-savvy.webp": {
+  "bytes": 48110
+ },
  "src/assets/projects/iaBdb-Enko.webp": {
   "bytes": 69344
  },
@@ -112,6 +136,30 @@
  },
  "src/assets/videos/iABdb-enko.mp4": {
   "bytes": 5556136
+ },
+ "src/assets/videos/ia-museo-chico.mp4": {
+  "bytes": 5793562
+ },
+ "src/assets/videos/ia-porvenir-control-accesos.mp4": {
+  "bytes": 3025844
+ },
+ "src/assets/videos/ia-porvenir-ingenieria-social.mp4": {
+  "bytes": 3094052
+ },
+ "src/assets/videos/ia-porvenir-malware.mp4": {
+  "bytes": 2875109
+ },
+ "src/assets/videos/ia-porvenir-reportar-ataques.mp4": {
+  "bytes": 2974813
+ },
+ "src/assets/videos/ia-porvenir-spyware.mp4": {
+  "bytes": 2780319
+ },
+ "src/assets/videos/ia-ramon-serie.mp4": {
+  "bytes": 6483891
+ },
+ "src/assets/videos/ia-savvy.mp4": {
+  "bytes": 2822239
  },
  "src/assets/videos/moneyweek-challenge.webp": {
   "bytes": 438868

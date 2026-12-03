@@ -6,6 +6,7 @@ import { initCine } from './initCine.js';
 import { WORK } from './work.js';
 import './Cine.css';
 import './juega.css';
+import './videoia.css';
 
 const HTML = { __html: markup };
 

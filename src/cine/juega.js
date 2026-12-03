@@ -17,7 +17,7 @@ const GAMES=[
 ];
 const TX={
 
- es:{rights:'© 2010–2026 Sebastián Carrera Moya · Todos los derechos reservados',legal:'Aviso legal',nav:['Qué creo','Obra','En acción','Juega','Proceso','Trayectoria','Contacto'],menu:'Menú',
+ es:{rights:'© 2010–2026 Sebastián Carrera Moya · Todos los derechos reservados',legal:'Aviso legal',nav:['Qué creo','Obra','En acción','Juega','Video IA','Proceso','Trayectoria','Contacto'],menu:'Menú',
   aLab:'En acción',aH:'Mi trabajo, <em>en movimiento.</em>',rec:'Showreel',
   cats:[['Desarrollo','Juegos','Retos que se juegan en el navegador'],['Entregable','Experiencias','Activaciones para eventos y marcas'],['Diseño + código','Sitios web','Plataformas y landing pages'],['Movimiento','Motion','Animación y video para piezas digitales']],
   bLab:'Juega',bH:'Pruébalo <em>tú mismo.</em>',ready:'JUGADOR 1 · LISTO',score:'PUNTOS',
@@ -27,7 +27,7 @@ const TX={
    ['Escapa del Malware','','Resuelve acertijos y toma decisiones rápidas para salir ileso de un ataque coordinado.','Aventura narrativa','1 min','Jugar ahora'],
    ['Runner Game','Propuesta de marca','Muévete de lado a lado atrapando los tenis que caen del cielo. Suma puntos y gana descuentos.','Propuesta de cliente','25 s','Jugar demo']]},
 
- en:{rights:'© 2010–2026 Sebastián Carrera Moya · All rights reserved',legal:'Legal notice',nav:['What I create','Work','In action','Play','Process','Career','Contact'],menu:'Menu',
+ en:{rights:'© 2010–2026 Sebastián Carrera Moya · All rights reserved',legal:'Legal notice',nav:['What I create','Work','In action','Play','AI video','Process','Career','Contact'],menu:'Menu',
   aLab:'In action',aH:'My work, <em>in motion.</em>',rec:'Showreel',
   cats:[['Development','Games','Challenges played right in the browser'],['Deliverable','Experiences','Activations for events and brands'],['Design + code','Websites','Platforms and landing pages'],['Motion','Motion','Animation and video for digital pieces']],
   bLab:'Play',bH:'Try it <em>yourself.</em>',ready:'PLAYER 1 · READY',score:'SCORE',
@@ -59,7 +59,7 @@ const vid=$('#jvid'),fr=$('#jfr'),cats=$$('#jcats .jcat'),lis=$$('#jgl li'),imgs
 let aa=0,bb=0,score=0;
 function texts(){lang=document.documentElement.lang==='en'?'en':'es';const t=TX[lang];
  root.querySelectorAll('[data-j]').forEach(e=>{const v=t[e.dataset.j];if(v!=null)e.innerHTML=v});
- $$('#jl a').forEach((a,i)=>a.textContent=t.nav[[0,1,2,3,4,5][i]]);$$('#jmenu a').forEach((a,i)=>{a.querySelector('span').textContent=t.nav[i]});
+ $$('#jl a').forEach((a,i)=>a.textContent=t.nav[[0,1,2,3,4,5,6][i]]);$$('#jmenu a').forEach((a,i)=>{a.querySelector('span').textContent=t.nav[i]});
  $('#jm').setAttribute('aria-label',t.menu);
  cats.forEach((c,i)=>{const d=t.cats[i];c.querySelector('em').textContent=d[0];c.querySelector('b').textContent=d[1];c.querySelector('span').textContent=d[2]});
  lis.forEach((l,i)=>{const g=t.games[i];l.querySelector('b').innerHTML=g[0]+(g[1]?' <small class="jsub">'+g[1]+'</small>':'');l.querySelector('p').textContent=g[2];const tg=l.querySelectorAll('.jtag');tg[0].textContent=g[3];tg[1].textContent=g[4];l.querySelector('.jplay').textContent=g[5]+(GAMES[i].url?' ↗':' →')});
@@ -76,7 +76,7 @@ aw(document,'keydown',e=>{if(e.key==='Escape')tgm(false)});
 aw(root,'click',e=>{const a=e.target.closest('a[data-go]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();go&&go(a.dataset.go)});
 /* ---- scroll ---- */
 const pr=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
-const IDS=['s1','s2','s2a','s2b','s3','s4'];
+const IDS=['s1','s2','s2a','s2b','s2c','s3','s4'];
 let loaded=false;
 function update(){const vh=innerHeight;
  let cur='';IDS.forEach(i=>{const e=root.querySelector('#'+i);if(e&&e.getBoundingClientRect().top<vh*.45)cur=i});

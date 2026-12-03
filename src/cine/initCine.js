@@ -3,12 +3,14 @@
 import { createObra } from './obra.js';
 import { createRetrato } from './retrato.js';
 import { createJuega } from './juega.js';
+import { createVideoIA } from './videoia.js';
 export function initCine(root,{i18n,work,go}){
 let alive=true;const _off=[];
 const aw=(t,e,f,o)=>{t.addEventListener(e,f,o);_off.push(()=>t.removeEventListener(e,f,o))};
 const obra=createObra(root,{i18n,work,aw});
 const retrato=createRetrato(root,{aw});
 const juega=createJuega(root,{aw,go});
+const vidia=createVideoIA(root);
 
 const $=s=>root.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=760;
@@ -268,5 +270,5 @@ root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>
 setTexts();up();
 })();
 
-return ()=>{alive=false;retrato.stop();juega.stop();_off.forEach(f=>f());root.classList.remove('calm')};
+return ()=>{alive=false;retrato.stop();juega.stop();vidia.stop();_off.forEach(f=>f());root.classList.remove('calm')};
 }
