@@ -6,6 +6,7 @@ import imgMalware from '../assets/juegos/malware.webp';
 import imgRunner from '../assets/juegos/runner.webp';
 import imgJornada from '../assets/juegos/jornada.webp';
 import reel from '../assets/background-portfolio-web-4.mp4';
+import reelPoster from '../assets/reel-poster.webp';
 import { JORNADA_URL } from './work.js';
 
 const GAMES=[
@@ -48,7 +49,9 @@ A.innerHTML=`<div class="stage"><div class="grid"></div>
  <h2 class="sh disp" data-j="aH"></h2>
  <div class="jfr" id="jfr"><i class="jcn a"></i><i class="jcn b"></i><i class="jcn c"></i><i class="jcn d"></i>
   <div class="jh"><span class="jrec"><i></i><span data-j="rec"></span></span><span id="jaNow"></span></div>
-  <video id="jvid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <video id="jvid" muted loop playsinline preload="none" poster="${reelPoster}"></video>
+  <button class="jpl" id="jpl" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ip" d="M8 5v14l11-7z"/><path class="ii" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <button class="jmt" id="jmt" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="iw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ix" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
  <div class="jcats" id="jcats">${[0,1,2,3].map(i=>`<div class="jcat${i?'':' on'}"><em></em><b></b><span></span></div>`).join('')}</div></div>`;
 B.innerHTML=`<div class="stage"><div class="grid"></div>
  <div class="top"><span class="lab"><b>05</b> — <span data-j="bLab"></span></span><span class="lab" id="jbN">01 / 0${GAMES.length}</span></div>
@@ -63,7 +66,7 @@ function texts(){lang=document.documentElement.lang==='en'?'en':'es';const t=TX[
  $('#jm').setAttribute('aria-label',t.menu);
  cats.forEach((c,i)=>{const d=t.cats[i];c.querySelector('em').textContent=d[0];c.querySelector('b').textContent=d[1];c.querySelector('span').textContent=d[2]});
  lis.forEach((l,i)=>{const g=t.games[i];l.querySelector('b').innerHTML=g[0]+(g[1]?' <small class="jsub">'+g[1]+'</small>':'');l.querySelector('p').textContent=g[2];const tg=l.querySelectorAll('.jtag');tg[0].textContent=g[3];tg[1].textContent=g[4];l.querySelector('.jplay').textContent=g[5]+(GAMES[i].url?' ↗':' →')});
- $('#jaNow').textContent=t.cats[aa][1];scoreTxt()}
+ $('#jaNow').textContent=t.cats[aa][1];scoreTxt();jpl.setAttribute('aria-label',lang==='en'?'Play / pause showreel':'Reproducir / pausar showreel');jmt.setAttribute('aria-label',lang==='en'?'Sound on / off':'Sonido activado / desactivado')}
 function scoreTxt(){sco.textContent=TX[lang].score+' '+String(score).padStart(5,'0')}
 root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(texts,0)));
 /* ---- menú ---- */
@@ -77,17 +80,24 @@ aw(root,'click',e=>{const a=e.target.closest('a[data-go]');if(!a||e.metaKey||e.c
 /* ---- scroll ---- */
 const pr=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
 const IDS=['s1','s2','s2a','s2b','s2c','s3','s4'];
-let loaded=false;
+let loaded=false,userPaused=false;
+const jpl=$('#jpl'),jmt=$('#jmt');
+const playV=()=>{const r=vid.play();if(r&&r.catch)r.catch(()=>{})};
+vid.addEventListener('playing',()=>fr.classList.add('playing'));
+vid.addEventListener('pause',()=>fr.classList.remove('playing'));
+vid.addEventListener('canplay',()=>{if(!userPaused&&vid.paused&&A.getBoundingClientRect().top<innerHeight&&A.getBoundingClientRect().bottom>0&&!reduce)playV()});
+fr.addEventListener('click',e=>{if(e.target.closest('#jmt'))return;if(!loaded){loaded=true;vid.preload='auto';vid.src=reel}if(vid.paused){userPaused=false;playV()}else{userPaused=true;vid.pause()}});
+jmt.addEventListener('click',()=>{vid.muted=!vid.muted;jmt.setAttribute('aria-pressed',String(!vid.muted));fr.classList.toggle('snd',!vid.muted);if(!vid.muted&&vid.paused){userPaused=false;playV()}});
 function update(){const vh=innerHeight;
  let cur='';IDS.forEach(i=>{const e=root.querySelector('#'+i);if(e&&e.getBoundingClientRect().top<vh*.45)cur=i});
  $$('#jl a,#jmenu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
  const ra=A.getBoundingClientRect();
- if(!loaded&&ra.top<vh*2.2){loaded=true;vid.src=reel}
+ if(!loaded&&ra.top<vh*3){loaded=true;vid.preload='auto';vid.src=reel}
  const showing=ra.bottom>0&&ra.top<vh;
- if(loaded&&!reduce){if(showing){if(vid.paused)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
+ if(loaded&&!reduce){if(showing){if(vid.paused&&!userPaused)playV()}else if(!vid.paused){vid.pause()}}
  if(mob()||reduce)return;
  const pa=pr(A),g=clamp(pa/.45),e=g<.5?2*g*g:1-Math.pow(-2*g+2,2)/2;
- fr.style.width=(52+40*e)+'vw';fr.style.maxHeight=(50+2*e)+'svh';
+ fr.style.setProperty('--w',(52+40*e)+'vw');
  const i=Math.min(3,Math.floor(clamp((pa-.35)/.6)*4));if(i!==aa){aa=i;cats.forEach((c,k)=>c.classList.toggle('on',k===i));$('#jaNow').textContent=TX[lang].cats[i][1];$('#jaN').textContent='0'+(i+1)+' / 04'}
  const N=GAMES.length,pb=pr(B),j=Math.min(N-1,Math.floor(pb*N));if(j!==bb){bb=j;lis.forEach((l,k)=>l.classList.toggle('on',k===j));imgs.forEach((im,k)=>im.classList.toggle('on',k===j));$('#jbN').textContent='0'+(j+1)+' / 0'+N;score=0;scoreTxt()}
 }

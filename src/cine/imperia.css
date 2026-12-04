@@ -101,3 +101,29 @@
 .cine .idx i{position:relative;cursor:pointer}
 .cine .idx i::before{content:"";position:absolute;inset:-4px -10px}
 .cine .idx i:hover:not(.on){background:rgba(255,255,255,.4)}
+
+/* ---- Figura «Qué creo»: proporción 4:5 fija ---- */
+@media(min-width:761px){
+ .cine .s1 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(24px,3.4vw,64px)}
+ .cine .s1 .fig{aspect-ratio:auto;max-height:none;width:100%;height:min(68svh,640px);justify-self:stretch;align-self:center}
+}
+
+/* ---- Showreel «En acción»: encuadre entre título y lista, con controles ---- */
+@media(min-width:761px){
+ .cine:not(.calm) #s2a .jfr{--avail:calc(95svh - 326px);top:calc(27px + 47.5svh);width:min(var(--w,52vw),calc(var(--avail)*1.7778));max-height:none;aspect-ratio:16/9}
+}
+.cine .jfr{cursor:pointer}
+.cine .jfr video{background:#000 center/cover no-repeat}
+.cine .jpl{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:1.5px solid var(--acc);background:rgba(8,9,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--acc);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .3s,transform .3s,background .3s;box-shadow:0 0 40px rgba(0,212,200,.35)}
+.cine .jpl svg{width:30px;height:30px;fill:currentColor}
+.cine .jpl .ii{display:none}
+.cine .jpl:hover{background:rgba(0,212,200,.18);transform:translate(-50%,-50%) scale(1.06)}
+.cine .jfr.playing .jpl{opacity:0;pointer-events:none}
+.cine .jfr.playing .jpl .ip{display:none}.cine .jfr.playing .jpl .ii{display:block}
+.cine .jfr.playing:hover .jpl{opacity:.9;pointer-events:auto}
+.cine .jmt{position:absolute;z-index:4;right:16px;bottom:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,9,11,.6);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.cine .jmt svg{width:20px;height:20px;fill:currentColor}
+.cine .jmt .iw{display:none}.cine .jfr.snd .jmt .iw{display:block}.cine .jfr.snd .jmt .ix{display:none}
+.cine .jmt:hover{border-color:var(--acc);color:var(--acc)}
+.cine .jpl:focus-visible,.cine .jmt:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:760px){.cine .jpl{width:60px;height:60px}.cine .jpl svg{width:24px;height:24px}}
