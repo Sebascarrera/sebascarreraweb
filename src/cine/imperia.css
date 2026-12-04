@@ -36,3 +36,68 @@
 @media(max-width:760px){.cine #sc .sh{font-size:clamp(17px,5.2vw,26px);top:calc(68px + env(safe-area-inset-top,0px))}.cine .cw{top:calc(140px + env(safe-area-inset-top,0px))}}
 .cine #s4 .sh{font-size:clamp(20px,min(3vw,5svh),50px)!important}
 @media(min-width:761px){.cine .tl{padding-top:calc(150px + env(safe-area-inset-top,0px))}}
+
+/* ---- Apertura: bloque título + subtítulo, chip y logo en Imperia ---- */
+.cine .hero-top{justify-content:flex-end}
+.cine .hero-txt{position:absolute;left:var(--gut);right:var(--gutr);top:0;bottom:0;padding-bottom:6svh;justify-content:center;display:flex;flex-direction:column;gap:clamp(14px,2.6svh,26px);pointer-events:none}
+.cine .hero-txt .hero-h{position:static;inset:auto}
+.cine .hero-txt .hero-sub{position:static;display:block}
+.cine .hero-txt .hero-sub p{max-width:40ch}
+.cine .hero-scr{position:absolute;right:var(--gutr);bottom:5svh}
+@media(max-width:760px){
+ .cine .hero-txt{top:0;bottom:0;padding-bottom:calc(8svh + 8px);justify-content:flex-end;align-items:center;text-align:center}
+ .cine .hero-txt .hero-sub p{margin-inline:auto}
+}
+.cine .brand i{font-family:Imperia,Archivo,sans-serif;font-weight:900;font-size:7.5px;letter-spacing:0;text-indent:0;line-height:1;overflow:hidden;text-align:center}
+.cine .ref,.cine .mi,.cine .sk,.cine .mq,.cine .hud,.cine #ctext{font-family:Imperia,Archivo,Inter,sans-serif}
+.cine .ref,.cine .mi,.cine .sk,.cine .mq,.cine .hud{font-weight:700}
+.cine #ctext{font-weight:900}
+.cine .hero-txt .hero-h{margin:0}
+.cine .hero-txt .hero-sub p{text-wrap:balance}
+@media(max-width:760px){.cine .hero-scr{display:none}.cine .hero-txt .hero-sub p{font-size:14px;max-width:34ch}}
+
+/* ---- 01 Qué creo: título de sección (h2) y jerarquía h2 > h3 > texto ---- */
+.cine .s1 .top{align-items:center;top:calc(80px + env(safe-area-inset-top,0px))}
+.cine .s1 .top .sh{position:static;inset:auto;margin:0;font-size:clamp(22px,min(3vw,5svh),56px)}
+.cine .s1 .wrap{padding-top:calc(150px + env(safe-area-inset-top,0px))}
+.cine .blk h3{font-size:clamp(20px,min(2.1vw,4svh),34px);line-height:1.1}
+.cine .blk .d p{font-size:clamp(13px,1vw,15px);line-height:1.55}
+.cine .blk .d small{font-size:11px}
+.cine .blk .n{font-size:11px}
+@media(max-width:760px){
+ .cine .s1 .top{display:flex;position:relative;top:auto;left:auto;right:auto;padding:calc(88px + env(safe-area-inset-top,0px)) var(--gutr) 0 var(--gut)}
+ .cine .s1 .top .sh{font-size:clamp(22px,6.6vw,30px)}
+ .cine .s1 .top #cnt{display:none}
+ .cine .s1 .wrap{padding-top:28px}
+ .cine .blk h3{font-size:clamp(18px,5.4vw,24px)}
+ .cine .blk .d p{font-size:14px}
+}
+.cine.calm .s1 .top{display:flex;position:relative;top:auto;left:auto;right:auto;padding:calc(88px + env(safe-area-inset-top,0px)) var(--gutr) 0 var(--gut)}
+.cine.calm .s1 .wrap{padding-top:28px}
+
+/* ---- Jerarquía global: h1 > h2 > h3 > texto ---- */
+.cine .blk h3{font-size:clamp(20px,min(1.9vw,3.6svh),30px)}
+.cine .cd p{font-size:clamp(13px,.98vw,15px)}
+.cine .jgl p{font-size:clamp(13px,.98vw,15px)}
+.cine .vii{font-size:clamp(14px,1.05vw,15px)}
+.cine .vic p{font-size:clamp(13px,.95vw,14px)}
+.cine .pt h3{margin:0 0 8px;font-size:clamp(18px,min(1.9vw,3.4svh),28px);line-height:1.1}
+.cine .pt p{font-size:clamp(13px,.98vw,15px)}
+.cine .end h2{font-size:clamp(30px,min(4.6vw,8svh),64px)}
+.cine .end p{font-size:clamp(14px,1.05vw,16px)}
+@media(max-width:760px){.cine .blk h3{font-size:clamp(18px,5.4vw,24px)}.cine .pt h3{font-size:18px}.cine .end h2{font-size:clamp(28px,8vw,36px)}}
+
+/* ---- 01 Qué creo: distribución y bloques clicables ---- */
+.cine .s1 .top .sh em{font-style:normal;color:var(--acc)}
+@media(min-width:761px){
+ .cine .s1 .wrap{align-content:center;align-items:stretch;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));column-gap:clamp(28px,5vw,88px)}
+ .cine .s1 #blocks{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+ .cine .s1 #blocks .blk{flex:0 0 auto;padding:clamp(14px,2.6svh,26px) 0}
+ .cine .s1 .fig{width:min(100%,520px);justify-self:end;align-self:start}
+}
+.cine .blk{cursor:pointer;outline:none}
+.cine .blk:not(.on):hover{opacity:.62}
+.cine .blk:focus-visible{outline:1px solid var(--acc);outline-offset:4px;border-radius:2px}
+.cine .idx i{position:relative;cursor:pointer}
+.cine .idx i::before{content:"";position:absolute;inset:-4px -10px}
+.cine .idx i:hover:not(.on){background:rgba(255,255,255,.4)}

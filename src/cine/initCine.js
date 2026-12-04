@@ -16,9 +16,9 @@ const $=s=>root.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),le
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=760;
 if(reduce)root.classList.add('calm');
 /* ---------- textos ES / EN ---------- */
-const T={es:{nav1:'Qué creo',cta:'Hablemos',s0lab:'Apertura',meta:'16 años · 500+ proyectos',h1:'De la idea',h2:'a la realidad',h3:'digital.',sub:'Diseño · Código · Motion · Experiencias interactivas. Convierto ideas en experiencias digitales.',scroll:'Scroll para explorar',s1lab:'Qué creo',
+const T={es:{nav1:'Qué creo',cta:'Hablemos',s0lab:'Apertura',meta:'16 años · 500+ proyectos',h1:'De la idea',h2:'a la realidad',h3:'digital.',sub:'Diseño, Código, Motion, Experiencias interactivas. Convierto ideas en experiencias digitales.',scroll:'Scroll para explorar',s1lab:'Qué creo',
  nextlab:'Siguientes escenas',endh:'Fin del prototipo',endp:'Siguen: Trabajo seleccionado, Proceso, Capacidades, Trayectoria y Contacto, con este mismo lenguaje.'},
- en:{nav1:'What I create',cta:"Let's talk",s0lab:'Opening',meta:'16 years · 500+ projects',h1:'Ideas into',h2:'digital',h3:'reality.',sub:'Design · Code · Motion · Interactive experiences. I turn ideas into digital experiences.',scroll:'Scroll to explore',s1lab:'What I create',
+ en:{nav1:'What I create',cta:"Let's talk",s0lab:'Opening',meta:'16 years · 500+ projects',h1:'Ideas into',h2:'digital',h3:'reality.',sub:'Design, Code, Motion, Interactive experiences. I turn ideas into digital experiences.',scroll:'Scroll to explore',s1lab:'What I create',
  nextlab:'Next scenes',endh:'End of prototype',endp:'Next: Selected work, Process, Capabilities, Experience and Contact, in this same language.'}};
 const B={es:[['Productos digitales','Sitios web, plataformas y aplicaciones diseñadas y construidas de punta a punta.','Jornada de Ciberseguridad 2026 · Mundo Colmena','Fig. 01','Estructura'],
  ['Mundos interactivos','Juegos, gamificación y experiencias inmersivas que la gente quiere recorrer.','Colmena Route Game · Sprint Falabella · GoGo Racing','Fig. 02','Mundo'],
@@ -33,15 +33,19 @@ const blocks=$('#blocks');
 function render(){
  document.documentElement.lang=lang;
  root.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);
- blocks.innerHTML=B[lang].map((b,i)=>`<div class="blk${i===active?' on':''}"><div class="row"><span class="n">0${i+1}</span><h3 class="disp">${b[0]}</h3></div><div class="d"><div><p>${b[1]}</p><small>${lang==='es'?'En el portafolio':'In the portfolio'}: <b>${b[2]}</b></small></div></div></div>`).join('');
+ blocks.innerHTML=B[lang].map((b,i)=>`<div class="blk${i===active?' on':''}" tabindex="0" role="button" aria-pressed="${i===active}"><div class="row"><span class="n">0${i+1}</span><h3 class="disp">${b[0]}</h3></div><div class="d"><div><p>${b[1]}</p><small>${lang==='es'?'En el portafolio':'In the portfolio'}: <b>${b[2]}</b></small></div></div></div>`).join('');
  setFig();
  root.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 }
 function setFig(){const b=B[lang][active];$('#fl1').textContent=b[3];$('#fl2').textContent=b[4];$('#cnt').textContent='0'+(active+1)+' / 04';
  root.querySelectorAll('#idx i').forEach((e,i)=>e.classList.toggle('on',i===active));
- root.querySelectorAll('.blk').forEach((e,i)=>e.classList.toggle('on',i===active));if(reduce)drawV(3)}
+ root.querySelectorAll('.blk').forEach((e,i)=>{e.classList.toggle('on',i===active);e.setAttribute('aria-pressed',i===active)});if(reduce)drawV(3)}
 root.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('language',lang)}catch(_e){}i18n.changeLanguage(lang);try{if(/^\/(en\/?)?$/.test(location.pathname))history.replaceState(history.state,'',(lang==='en'?'/en/':'/')+location.hash)}catch(_e){}render()});
-blocks.addEventListener('click',e=>{const k=[...blocks.children].indexOf(e.target.closest('.blk'));if(k>=0&&(mob()||reduce)){active=k;setFig()}});
+function goBlk(k){if(k<0||k>3)return;if(mob()||reduce){active=k;setFig();const b=blocks.children[k];if(b&&!reduce)scrollTo({top:scrollY+b.getBoundingClientRect().top-(innerHeight*.62-b.offsetHeight*.35),behavior:'smooth'});return}
+ const r1=s1.getBoundingClientRect(),H=r1.height-innerHeight;scrollTo({top:scrollY+r1.top+H*((k+.5)/4),behavior:'smooth'})}
+blocks.addEventListener('click',e=>goBlk([...blocks.children].indexOf(e.target.closest('.blk'))));
+blocks.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const k=[...blocks.children].indexOf(e.target.closest('.blk'));if(k>=0){e.preventDefault();goBlk(k)}}});
+root.querySelectorAll('#idx i').forEach((e,k)=>{e.setAttribute('role','button');e.setAttribute('aria-label','0'+(k+1));e.tabIndex=0;e.addEventListener('click',()=>goBlk(k));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();goBlk(k)}})});
 /* ---------- chip: 4 capas con profundidad ---------- */
 const layers=[...root.querySelectorAll('.ly')],tiltEl=$('#tilt'),specEl=$('#spec');
 (function(){
@@ -96,7 +100,7 @@ const layers=[...root.querySelectorAll('.ly')],tiltEl=$('#tilt'),specEl=$('#spec
  let m='';for(let r=0;r<14;r++){let x=88;const y=88+r*1.7;while(x<112){const w=1+Math.floor(rnd()*4)*.9;if(rnd()>.28)m+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w-.25).toFixed(1)}" height="1.25" fill="${A}" fill-opacity="${(.2+rnd()*.5).toFixed(2)}"/>`;x+=w}}
  const ht=(x,y,l,h,d)=>{if(d>3)return '';const a=h?`M${x-l} ${y}H${x+l}`:`M${x} ${y-l}V${y+l}`;let o=`<path d="${a}" ${st(.9,.5)}/>`;const nl=l/2;[-1,1].forEach(sg=>{const nx=h?x+sg*l:x,ny=h?y:y+sg*l;o+=h?`<path d="M${nx} ${ny-nl}V${ny+nl}" ${st(.9,.5)}/>`+ht(nx,ny-nl,nl*.9,true,d+1)+ht(nx,ny+nl,nl*.9,true,d+1):''});return o};
  m+=`<g>${ht(100,100,8,true,0)}</g><rect x="89" y="89" width="7" height="5.5" rx=".5" fill="url(#hatch)" ${st(.7,.4)}/><rect x="104" y="105.5" width="7" height="5.5" rx=".5" fill="url(#hatch)" ${st(.7,.4)}/><text x="89.4" y="96.6" class="mi">SRAM</text><text x="104.4" y="113.2" class="mi">ALU</text><text x="100" y="99" text-anchor="middle" class="mi" fill-opacity=".9">CLK</text><circle cx="100" cy="100" r="1" fill="#08090B" ${st(1,.5).replace('fill="none"','')}/>`;
- s+=`<g clip-path="url(#cclip)"><g id="micro" opacity="0">${m}</g></g><text id="ctext" x="100" y="102.8" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="8" letter-spacing=".3" fill="#F2F2EE">JSCM</text>
+ s+=`<g clip-path="url(#cclip)"><g id="micro" opacity="0">${m}</g></g><text id="ctext" x="100" y="102.8" text-anchor="middle" font-size="6.4" letter-spacing=".2" fill="#F2F2EE">JSCM</text>
  <circle cx="100" cy="100" r="20" ${st(.7,.8)}><animate attributeName="r" values="18;40" dur="3.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".7;0" dur="3.4s" repeatCount="indefinite"/></circle>
  <rect x="56" y="56" width="88" height="88" rx="7" fill="url(#sw)" opacity=".55" style="mix-blend-mode:screen;pointer-events:none"/>`;$('#L2').innerHTML=s;
  /* L3 · HUD flotante */
@@ -167,7 +171,7 @@ function drawV(t){if(!vis1)return;vx.clearRect(0,0,VW,VH);if(lastMode!==active){
   vx.globalAlpha=g;tx(es?'RESPUESTA · '+(R(ph,.58,.92)*.8).toFixed(1)+' s':'RESPONSE · '+(R(ph,.58,.92)*.8).toFixed(1)+' s',x,H*.86,9,AC(.7));tx(es?'IA · AVATARES · AUTOMATIZACIÓN':'AI · AVATARS · AUTOMATION',x+w,H*.86,9,AC(.6),'right')}
  vx.globalAlpha=1;vx.textBaseline='alphabetic'}
 /* ---------- scroll ---------- */
-const s0=$('#s0'),s1=$('#s1'),chip=$('#chip'),glow=$('#glow'),l1=$('#l1'),l2=$('#l2'),l3=$('#l3'),htop=$('#htop'),hsub=$('#hsub');
+const s0=$('#s0'),s1=$('#s1'),chip=$('#chip'),glow=$('#glow'),l1=$('#l1'),l2=$('#l2'),l3=$('#l3'),htop=$('#htop'),hsub=$('#hsub'),hscr=$('#hscr');
 function upd(){
  if(reduce){return}
  const vh=innerHeight,vw=innerWidth,r0=s0.getBoundingClientRect();p0=clamp(-r0.top/(r0.height-vh));vis0=r0.bottom>0;
@@ -175,12 +179,12 @@ function upd(){
  chip.style.transform=`translate3d(${ox*(1-e)}px,${oy*(1-e)}px,0) scale(${sc})`;chip.style.opacity=1-clamp((p0-.9)/.1);
  const kz=clamp((p0-.4)/.34),mi=$('#micro');if(mi){mi.style.opacity=kz;mi.setAttribute('transform',`translate(100 100) scale(${lerp(.72,1,kz)}) translate(-100 -100)`);$('#ctext').style.opacity=1-clamp((p0-.36)/.18);$('#cframe').style.opacity=1-kz*.6}
  const f=clamp(p0/.4);l1.style.transform=`translate3d(${-p0*vw*.22}px,${-p0*vh*.16}px,0)`;l2.style.transform=`translate3d(${p0*vw*.12}px,0,0)`;l3.style.transform=`translate3d(${-p0*vw*.2}px,${p0*vh*.16}px,0)`;
- [l1,l2,l3].forEach(x=>x.style.opacity=1-f);htop.style.opacity=hsub.style.opacity=1-clamp(p0/.25);
+ [l1,l2,l3].forEach(x=>x.style.opacity=1-f);htop.style.opacity=hscr.style.opacity=1-clamp(p0/.25);hsub.style.opacity=1-f;
  glow.style.opacity=clamp((p0-.35)/.5);
  if(mob()){const bs=[...blocks.children],ln=innerHeight*.62;let k=0;bs.forEach((b,i)=>{if(b.getBoundingClientRect().top<ln)k=i});if(k!==active){active=k;setFig()}}
  if(!mob()){const r1=s1.getBoundingClientRect(),p1=clamp(-r1.top/(r1.height-vh)),i=Math.min(3,Math.floor(p1*4));vis1=r1.top<vh&&r1.bottom>0;if(i!==active){active=i;setFig()}}
 }
-let tick=false;aw(window,'scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;upd()})}},{passive:true});
+let tick=false,stT=0;aw(window,'scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;upd()})}clearTimeout(stT);stT=setTimeout(upd,150)},{passive:true});
 aw(window,'resize',()=>{sizeH();sizeV();upd()});
 new IntersectionObserver(en=>{vis1=en[0].isIntersecting},{threshold:0}).observe(s1);
 const Z=[-80,-34,0,64],BZ=[-460,-220,0,300],PD=1500;let boot=reduce?0:1,t0b=performance.now(),tX=0,tY=0,gX=0,gY=0,flatDone=false;
@@ -198,13 +202,13 @@ if(!reduce)requestAnimationFrame(loop);else{vis0=true;vis1=true;drawH();depth(0)
 
 /* ---------- escenas 02–05 ---------- */
 (function(){
-const U={es:{sclab:'Código → realidad',sch:'Cada línea, <em>una escena.</em>',s2lab:'Obra seleccionada',s2h:'Ideas que <em>ya existen.</em>',s3lab:'Cómo trabajo',s3h:'Del boceto al <em>lanzamiento.</em>',s4lab:'Trayectoria',s4meta:'Desde 2010',s4h:'Dieciséis años <em>construyendo.</em>',yrs:'Años de trayectoria creativa y técnica',s5lab:'Contacto',s5h:'Hablemos de tu proyecto.',s5p:'Cuéntame qué quieres lograr y te respondo con una propuesta clara. Escríbeme por WhatsApp o correo.',need:'¿Qué necesitas?',when:'¿Para cuándo?',ready:'Tu mensaje, listo',copy:'Copiar',copied:'Copiado',foot:'Diseño · Código · Motion · IA',
+const U={es:{s1h:'Qué <em>creo</em>',sclab:'Código → realidad',sch:'Cada línea, <em>una escena.</em>',s2lab:'Obra seleccionada',s2h:'Ideas que <em>ya existen.</em>',s3lab:'Cómo trabajo',s3h:'Del boceto al <em>lanzamiento.</em>',s4lab:'Trayectoria',s4meta:'Desde 2010',s4h:'Dieciséis años <em>construyendo.</em>',yrs:'Años de trayectoria creativa y técnica',s5lab:'Contacto',s5h:'Hablemos de tu proyecto.',s5p:'Cuéntame qué quieres lograr y te respondo con una propuesta clara. Escríbeme por WhatsApp o correo.',need:'¿Qué necesitas?',when:'¿Para cuándo?',ready:'Tu mensaje, listo',copy:'Copiar',copied:'Copiado',foot:'Diseño · Código · Motion · IA',
  cards:[['Mundo Colmena','Landing y juego educativo interactivo, con React y animación.',['Web','Juego']],['Colmena Route Game','Experiencia de carrera en 3D pensada como punto de encuentro.',['3D','Juego']],['UKCOL Vida Silvestre','Juego para pantallas touch que enseña de forma amigable.',['Touch','Educativo']],['GoGo Racing','Experiencia interactiva para concesionarios: nostalgia y tecnología.',['Interactivo','Retail']],['Host virtual con IA','Avatar generado con inteligencia artificial en una experiencia audiovisual interactiva.',['IA','Audiovisual']],['Stand BOOST™','Mentor Breast Canada · Ontario. Backwall 3D, videos de pantallas laterales y counter, diseñados desde cero.',['Cliente internacional','Diseño']]],bigs:['','','','','','+1.000 personas'],
  steps:[['Entender','Escucho la idea, el objetivo y a quién va dirigida.'],['Diseñar','Estructura, interfaz y movimiento antes de escribir código.'],['Construir','Desarrollo en React, 3D e IA, con diseño y código en un solo flujo.'],['Lanzar','Publicación, pruebas en dispositivos reales y ajustes finales.']],
  stages:[['2010','Moya Producciones','Diseñador gráfico'],['2012','Singularcom','Diseñador gráfico'],['2016','Imperia Software Solutions','CEO'],['2022','Freelance','Diseñador y desarrollador front-end'],['2024','Mentor Canada','Diseñador']],
  needs:['un sitio web o app','una demo o juego interactivo','diseño UI/UX','video o motion','alguien que lidere el equipo','integrar IA a mi producto'],needL:['Sitio web / app','Demo o juego','Diseño UI/UX','Video / Motion','Liderar equipo','Con IA'],whens:['lo antes posible','en las próximas semanas','aún lo estoy explorando'],whenL:['Urgente','Próximas semanas','Explorando'],
  msg:(n,w)=>'Hola Sebastián, vi tu portafolio. Necesito '+(n.length?n.join(', ').replace(/, ([^,]*)$/,' y $1'):'un proyecto')+(w?', '+w:'')+'.\n\nTe cuento más: '},
- en:{sclab:'Code → reality',sch:'Every line, <em>a scene.</em>',s2lab:'Selected work',s2h:'Ideas that <em>already exist.</em>',s3lab:'How I work',s3h:'From sketch to <em>launch.</em>',s4lab:'Career',s4meta:'Since 2010',s4h:'Sixteen years <em>building.</em>',yrs:'Years of creative and technical career',s5lab:'Contact',s5h:"Let's talk about your project.",s5p:"Tell me what you want to achieve and I'll reply with a clear proposal. Reach me on WhatsApp or email.",need:'What do you need?',when:'When?',ready:'Your message, ready',copy:'Copy',copied:'Copied',foot:'Design · Code · Motion · AI',
+ en:{s1h:'What I <em>create</em>',sclab:'Code → reality',sch:'Every line, <em>a scene.</em>',s2lab:'Selected work',s2h:'Ideas that <em>already exist.</em>',s3lab:'How I work',s3h:'From sketch to <em>launch.</em>',s4lab:'Career',s4meta:'Since 2010',s4h:'Sixteen years <em>building.</em>',yrs:'Years of creative and technical career',s5lab:'Contact',s5h:"Let's talk about your project.",s5p:"Tell me what you want to achieve and I'll reply with a clear proposal. Reach me on WhatsApp or email.",need:'What do you need?',when:'When?',ready:'Your message, ready',copy:'Copy',copied:'Copied',foot:'Design · Code · Motion · AI',
  cards:[['Mundo Colmena','Landing and interactive educational game, built with React and animation.',['Web','Game']],['Colmena Route Game','A 3D racing experience designed as a meeting point.',['3D','Game']],['UKCOL Wildlife','A game for touch screens that teaches in a friendly way.',['Touch','Educational']],['GoGo Racing','Interactive experience for dealerships: nostalgia meets technology.',['Interactive','Retail']],['AI Virtual Host','An AI-generated avatar in an interactive audiovisual experience.',['AI','Audiovisual']],['BOOST™ Stand','Mentor Breast Canada · Ontario. 3D backwall, side-screen videos and counter, designed from scratch.',['International client','Design']]],bigs:['','','','','','+1,000 people'],
  steps:[['Understand','I listen to the idea, the goal and who it is for.'],['Design','Structure, interface and motion before writing code.'],['Build','Development in React, 3D and AI, with design and code in one flow.'],['Launch','Release, testing on real devices and final tuning.']],
  stages:[['2010','Moya Producciones','Graphic designer'],['2012','Singularcom','Graphic designer'],['2016','Imperia Software Solutions','CEO'],['2022','Freelance','Front-end designer & developer'],['2024','Mentor Canada','Designer']],
@@ -221,7 +225,7 @@ const $$=s=>root.querySelector(s);
 function r2(){const u=U[lang];lang=document.documentElement.lang==='en'?'en':'es';const t=U[lang];
  root.querySelectorAll('[data-u]').forEach(e=>{const v=t[e.dataset.u];if(v!=null)e.innerHTML=v});
  obra.render();
- $$('#pt').innerHTML=t.steps.map((s,i)=>`<div><span class="lab"><b>0${i+1}</b></span><h4 class="disp">${s[0]}</h4><p>${s[1]}</p></div>`).join('');
+ $$('#pt').innerHTML=t.steps.map((s,i)=>`<div><span class="lab"><b>0${i+1}</b></span><h3 class="disp">${s[0]}</h3><p>${s[1]}</p></div>`).join('');
  $$('#pl').querySelectorAll('.nd').forEach(n=>n.remove());t.steps.forEach((_,i)=>{const n=document.createElement('div');n.className='nd';n.style.left=(12.5+i*25)+'%';n.textContent='0'+(i+1);$$('#pl').appendChild(n)});
  $$('#st').innerHTML=t.stages.map(s=>`<li data-y="${s[0]}"><b><em>${s[0]}</em>${s[1]}</b><span>${s[2]}</span></li>`).join('');
  $$('#gn').innerHTML=t.needs.map((n,i)=>`<button class="ch" aria-pressed="${sel.has(i)}" data-i="${i}">${t.needL[i]}</button>`).join('');
