@@ -7,6 +7,7 @@ import { WORK } from './work.js';
 import './Cine.css';
 import './juega.css';
 import './videoia.css';
+import './imperia.css';
 
 const HTML = { __html: markup };
 

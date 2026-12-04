@@ -1,0 +1,28 @@
+/* Tipografía Imperia (propia) para los titulares de la portada cinematográfica */
+@font-face{font-family:'Imperia';src:url('../assets/fonts/Imperia-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Imperia';src:url('../assets/fonts/Imperia-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Imperia';src:url('../assets/fonts/Imperia-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+.cine .disp:not(.yr){font-family:Imperia,Archivo,"Archivo Narrow",Impact,"Arial Narrow",sans-serif;font-weight:700;font-stretch:100%;font-variation-settings:normal;letter-spacing:-.01em;line-height:1}
+.cine .hero-h{font-size:clamp(30px,min(7.6vw,13svh),132px)}
+.cine .sh{font-size:clamp(22px,min(3vw,5svh),56px)}
+.cine #s2a .sh,.cine #s2b .sh,.cine #s2c .sh,.cine .sx .sh{font-size:clamp(22px,min(3vw,5svh),56px)}
+.cine .hero-h .o{-webkit-text-stroke:1.5px var(--acc)}
+.cine .jmenu a{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(24px,7vw,40px)}
+/* Header y cápsulas */
+.cine .brand,.cine .brand span,.cine .jl a,.cine .nr a.l,.cine .cta{font-family:Imperia,Archivo,Inter,sans-serif;font-weight:700;font-stretch:100%}
+.cine .brand{font-size:11px;letter-spacing:.12em}
+.cine .jl a{font-size:11px;letter-spacing:.12em}
+.cine .nr a.l{font-size:11px;letter-spacing:.12em}
+.cine .cta{font-size:10px;letter-spacing:.12em}
+.cine .cd .tg span,.cine .jtag,.cine .vit li,.cine .vic .jtag{font-family:Imperia,Archivo,Inter,sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em}
+.cine .vit li{font-size:11px}
+.cine .jl a,.cine .brand span{white-space:nowrap}
+@media(min-width:1100px) and (max-width:1279px){.cine .jl{gap:14px}.cine .jl a{font-size:10px;letter-spacing:.08em}.cine .brand span{font-size:10px;letter-spacing:.08em}}
+@media(min-width:760px) and (max-width:1099px){.cine .brand span{font-size:10px;letter-spacing:.1em}}
+/* Títulos de listas: Juega, En acción, Video IA */
+.cine .jgl b{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(16px,1.95vw,31px);line-height:1.1;letter-spacing:-.005em}
+.cine .jgl b .jsub{font-family:Imperia,Archivo,sans-serif}
+.cine .jcat b{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(14px,1.5vw,22px);line-height:1.1}
+.cine .vib1 b{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(13px,1.2vw,18px);line-height:1.2}
+.cine .vic h3{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-size:clamp(14px,1.35vw,20px)}
+@media(max-width:760px){.cine .jgl b{font-size:20px}.cine .vib1 b{font-size:14px}}
