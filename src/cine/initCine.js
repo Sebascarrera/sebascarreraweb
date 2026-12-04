@@ -170,13 +170,25 @@ function drawV(t){if(!vis1)return;vx.clearRect(0,0,VW,VH);if(lastMode!==active){
   const nb=Math.floor(rp*30);for(let k=0;k<nb;k++){const row=Math.floor(k/10),col=k%10,ww=(18+((k*37)%34))*u*(W/700+.4);const bx=x+56*u+col*(w-60*u)/10*.98,yy=by+row*14*u+4*u;if(bx+ww>x+w)continue;vx.fillStyle=k===nb-1?'#F2F2EE':AC(.55);vx.fillRect(bx,yy,Math.min(ww,(w-60*u)/10-6*u),6*u)}
   vx.globalAlpha=g;tx(es?'RESPUESTA · '+(R(ph,.58,.92)*.8).toFixed(1)+' s':'RESPONSE · '+(R(ph,.58,.92)*.8).toFixed(1)+' s',x,H*.86,9,AC(.7));tx(es?'IA · AVATARES · AUTOMATIZACIÓN':'AI · AVATARS · AUTOMATION',x+w,H*.86,9,AC(.6),'right')}
  vx.globalAlpha=1;vx.textBaseline='alphabetic'}
+/* Zoom del chip en vectorial: en vez de escalar una textura (se pixela con escalas grandes en GPU/retina),
+ * se amplía el viewBox de cada capa SVG, así el navegador lo dibuja nítido a la resolución real de pantalla. */
+let vz=false,cwC=0;
+const VB0='-100 -100 400 400';
+function leaveVz(){vz=false;chip.classList.remove('vz');chip.style.removeProperty('--k');layers.forEach(l=>{l.setAttribute('viewBox',VB0);const t=l.style;t.width=t.height=t.left=t.top=''})}
+function zoomChip(sc,tx,ty){
+ if(sc<1.06){if(vz)leaveVz();chip.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${sc})`;return}
+ if(!cwC)cwC=chip.offsetWidth;
+ if(!vz){vz=true;chip.style.setProperty('--k',(200/cwC).toFixed(5));chip.classList.add('vz')}
+ chip.style.transform=`translate3d(${tx}px,${ty}px,0)`;
+ const vw=innerWidth,vh=innerHeight,S=Math.min(6000,Math.ceil(2*Math.hypot(vw/2+Math.abs(tx),vh/2+Math.abs(ty))+60)),span=200*S/(cwC*sc),o=100-span/2,vb=o.toFixed(3)+' '+o.toFixed(3)+' '+span.toFixed(3)+' '+span.toFixed(3),pos=((cwC-S)/2).toFixed(1)+'px',sz=S+'px';
+ layers.forEach(l=>{l.setAttribute('viewBox',vb);const t=l.style;t.width=t.height=sz;t.left=t.top=pos})}
 /* ---------- scroll ---------- */
 const s0=$('#s0'),s1=$('#s1'),chip=$('#chip'),glow=$('#glow'),l1=$('#l1'),l2=$('#l2'),l3=$('#l3'),htop=$('#htop'),hsub=$('#hsub'),hscr=$('#hscr');
 function upd(){
  if(reduce){return}
  const vh=innerHeight,vw=innerWidth,r0=s0.getBoundingClientRect();p0=clamp(-r0.top/(r0.height-vh));vis0=r0.bottom>0;
  const e=ease(clamp(p0/.55)),sc=1+Math.pow(p0,2.1)*(mob()?22:19),ox=mob()?0:vw*.245,oy=mob()?-vh*.13:-vh*.03;
- chip.style.transform=`translate3d(${ox*(1-e)}px,${oy*(1-e)}px,0) scale(${sc})`;chip.style.opacity=1-clamp((p0-.9)/.1);
+ zoomChip(sc,ox*(1-e),oy*(1-e));chip.style.opacity=1-clamp((p0-.9)/.1);
  const kz=clamp((p0-.4)/.34),mi=$('#micro');if(mi){mi.style.opacity=kz;mi.setAttribute('transform',`translate(100 100) scale(${lerp(.72,1,kz)}) translate(-100 -100)`);$('#ctext').style.opacity=1-clamp((p0-.36)/.18);$('#cframe').style.opacity=1-kz*.6}
  const f=clamp(p0/.4);l1.style.transform=`translate3d(${-p0*vw*.22}px,${-p0*vh*.16}px,0)`;l2.style.transform=`translate3d(${p0*vw*.12}px,0,0)`;l3.style.transform=`translate3d(${-p0*vw*.2}px,${p0*vh*.16}px,0)`;
  [l1,l2,l3].forEach(x=>x.style.opacity=1-f);htop.style.opacity=hscr.style.opacity=1-clamp(p0/.25);hsub.style.opacity=1-f;
@@ -185,7 +197,7 @@ function upd(){
  if(!mob()){const r1=s1.getBoundingClientRect(),p1=clamp(-r1.top/(r1.height-vh)),i=Math.min(3,Math.floor(p1*4));vis1=r1.top<vh&&r1.bottom>0;if(i!==active){active=i;setFig()}}
 }
 let tick=false,stT=0;aw(window,'scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;upd()})}clearTimeout(stT);stT=setTimeout(upd,150)},{passive:true});
-aw(window,'resize',()=>{sizeH();sizeV();upd()});
+aw(window,'resize',()=>{cwC=0;if(vz)leaveVz();sizeH();sizeV();upd()});
 new IntersectionObserver(en=>{vis1=en[0].isIntersecting},{threshold:0}).observe(s1);
 const Z=[-80,-34,0,64],BZ=[-460,-220,0,300],PD=1500;let boot=reduce?0:1,t0b=performance.now(),tX=0,tY=0,gX=0,gY=0,flatDone=false;
 aw(window,'pointermove',e=>{gX=-(e.clientY/innerHeight-.5)*13;gY=(e.clientX/innerWidth-.5)*18;specEl.style.setProperty('--sx',(e.clientX/innerWidth*100)+'%');specEl.style.setProperty('--sy',(e.clientY/innerHeight*100)+'%')},{passive:true});

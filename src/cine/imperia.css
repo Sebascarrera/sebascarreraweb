@@ -127,3 +127,30 @@
 .cine .jmt:hover{border-color:var(--acc);color:var(--acc)}
 .cine .jpl:focus-visible,.cine .jmt:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:760px){.cine .jpl{width:60px;height:60px}.cine .jpl svg{width:24px;height:24px}}
+
+/* Chip en zoom vectorial: sin contexto 3D (evita texturas gigantes pixeladas) */
+.cine .chipw.vz,.cine .chipw.vz .tilt{transform-style:flat}
+/* En zoom vectorial los trazos "non-scaling" se escalan igual que con transform: ancho/guiones × (200 / tamaño del chip) */
+.cine .chipw.vz .ly [vector-effect]{vector-effect:none}
+.cine .chipw.vz .ly [stroke-width="0.4"]{stroke-width:calc(.4*var(--k))}
+.cine .chipw.vz .ly [stroke-width="0.45"]{stroke-width:calc(.45*var(--k))}
+.cine .chipw.vz .ly [stroke-width="0.5"]{stroke-width:calc(.5*var(--k))}
+.cine .chipw.vz .ly [stroke-width="0.6"]{stroke-width:calc(.6*var(--k))}
+.cine .chipw.vz .ly [stroke-width="0.7"]{stroke-width:calc(.7*var(--k))}
+.cine .chipw.vz .ly [stroke-width="0.8"]{stroke-width:calc(.8*var(--k))}
+.cine .chipw.vz .ly [stroke-width="0.9"]{stroke-width:calc(.9*var(--k))}
+.cine .chipw.vz .ly [stroke-width="1.3"]{stroke-width:calc(1.3*var(--k))}
+.cine .chipw.vz .ly [stroke-width="1.4"]{stroke-width:calc(1.4*var(--k))}
+.cine .chipw.vz .ly [stroke-width="1.6"]{stroke-width:calc(1.6*var(--k))}
+.cine .chipw.vz .ly .tr{stroke-width:calc(1*var(--k))}
+.cine .chipw.vz .ly .fl{stroke-width:calc(1.6*var(--k));stroke-dasharray:calc(7*var(--k)) calc(90*var(--k));animation-name:cn-flow-vz;filter:drop-shadow(0 0 8px var(--acc))}
+@keyframes cn-flow-vz{to{stroke-dashoffset:calc(-194*var(--k))}}
+.cine .chipw.vz .ly [stroke-dasharray="12 4 2 4"]{stroke-dasharray:calc(12*var(--k)) calc(4*var(--k)) calc(2*var(--k)) calc(4*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="1 4"]{stroke-dasharray:calc(1*var(--k)) calc(4*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="2 2"]{stroke-dasharray:calc(2*var(--k)) calc(2*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="16 3 3 3"]{stroke-dasharray:calc(16*var(--k)) calc(3*var(--k)) calc(3*var(--k)) calc(3*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="1 5"]{stroke-dasharray:calc(1*var(--k)) calc(5*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="30 12 6 12"]{stroke-dasharray:calc(30*var(--k)) calc(12*var(--k)) calc(6*var(--k)) calc(12*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="4 8"]{stroke-dasharray:calc(4*var(--k)) calc(8*var(--k))}
+.cine .chipw.vz .ly [stroke-dasharray="10 12"]{stroke-dasharray:calc(10*var(--k)) calc(12*var(--k))}
+.cine .chipw.vz .ly .tr,.cine .chipw.vz .ly .fl{vector-effect:none}
