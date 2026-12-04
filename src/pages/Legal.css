@@ -1,5 +1,5 @@
 .legal-wrap{background:#08090B;min-height:100svh}
-.legal{min-height:100svh;color:#F2F2EE;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(28px,env(safe-area-inset-top,0px)) max(clamp(16px,4vw,56px),env(safe-area-inset-right,0px)) 72px max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px));max-width:860px;margin:0 auto;box-sizing:content-box}
+.legal{min-height:100svh;color:#F2F2EE;font:300 16px/1.65 Roboto,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(28px,env(safe-area-inset-top,0px)) max(clamp(16px,4vw,56px),env(safe-area-inset-right,0px)) 72px max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px));max-width:860px;margin:0 auto;box-sizing:content-box}
 .legal *{box-sizing:border-box}
 .legal__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px}
 .legal__back{font:700 11px Archivo,Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#969BA5;text-decoration:none}

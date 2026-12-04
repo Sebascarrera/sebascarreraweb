@@ -8,6 +8,9 @@
 .cine #s2a .sh,.cine #s2b .sh,.cine #s2c .sh,.cine .sx .sh{font-size:clamp(22px,min(3vw,5svh),56px)}
 .cine .hero-h .o{-webkit-text-stroke:1.5px var(--acc)}
 .cine .jmenu a{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(24px,7vw,40px)}
+/* Texto descriptivo: Roboto Light (300). Titulares, etiquetas y botones siguen en Imperia/Archivo */
+.cine{font-family:Roboto,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300}
+.cine p,.cine .hero-sub p,.cine .jgl p,.cine .vii,.cine .vic p,.cine .cp,.cine .end p,.cine .st span,.cine .jcat span,.cine .cd p,.cine .vib1 small,.cine .blk .d small,.cine .pv.k-type .pp{font-family:Roboto,Inter,sans-serif;font-weight:300}
 /* Header y cápsulas */
 .cine .brand,.cine .brand span,.cine .jl a,.cine .nr a.l,.cine .cta{font-family:Imperia,Archivo,Inter,sans-serif;font-weight:700;font-stretch:100%}
 .cine .brand{font-size:11px;letter-spacing:.12em}
@@ -26,3 +29,10 @@
 .cine .vib1 b{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(13px,1.2vw,18px);line-height:1.2}
 .cine .vic h3{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-size:clamp(14px,1.35vw,20px)}
 @media(max-width:760px){.cine .jgl b{font-size:20px}.cine .vib1 b{font-size:14px}}
+/* Evitar que los titulares pisen el contenido (Obra y Código → realidad) */
+.cine .cd h3{font-size:clamp(16px,1.75vw,27px);line-height:1.12}
+@media(min-width:761px) and (max-height:860px){.cine .cd .art{aspect-ratio:auto;height:clamp(120px,26svh,240px)}.cine .trk{bottom:calc(6svh + 16px)}}
+.cine #sc .sh{font-size:clamp(22px,min(3vw,5svh),50px);top:calc(92px + env(safe-area-inset-top,0px))}
+@media(max-width:760px){.cine #sc .sh{font-size:clamp(17px,5.2vw,26px);top:calc(68px + env(safe-area-inset-top,0px))}.cine .cw{top:calc(140px + env(safe-area-inset-top,0px))}}
+.cine #s4 .sh{font-size:clamp(20px,min(3vw,5svh),50px)!important}
+@media(min-width:761px){.cine .tl{padding-top:calc(150px + env(safe-area-inset-top,0px))}}
