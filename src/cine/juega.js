@@ -19,9 +19,9 @@ const GAMES=[
 const TX={
 
  es:{rights:'© 2010–2026 Sebastián Carrera Moya · Todos los derechos reservados',legal:'Aviso legal',nav:['Qué creo','Obra','En acción','Juega','Video IA','Proceso','Trayectoria','Contacto'],menu:'Menú',
-  aLab:'En acción',aH:'Mi trabajo, <em>en movimiento.</em>',rec:'Showreel',
+  aLab:'En acción',aD:'Un recorrido en video por animación web, interfaces, motion y piezas con IA: así se ve el trabajo cuando cobra vida.',aH:'Mi trabajo, <em>en movimiento.</em>',rec:'Showreel',
   cats:[['Desarrollo','Juegos','Retos que se juegan en el navegador'],['Entregable','Experiencias','Activaciones para eventos y marcas'],['Diseño + código','Sitios web','Plataformas y landing pages'],['Movimiento','Motion','Animación y video para piezas digitales']],
-  bLab:'Juega',bH:'Pruébalo <em>tú mismo.</em>',ready:'JUGADOR 1 · LISTO',score:'PUNTOS',
+  bLab:'Juega',bD:'Videojuegos que diseñé y programé: elige uno y juégalo directamente en el navegador, sin instalar nada.',bH:'Pruébalo <em>tú mismo.</em>',ready:'JUGADOR 1 · LISTO',score:'PUNTOS',
   games:[['Jornada de Ciberseguridad 2026','','Una feria virtual completa: recorre tres pabellones, entra a los stands y supera seis retos interactivos sobre phishing, deepfake, ransomware, vishing y más. Se abre en una pestaña nueva; mejor con sonido.','Nuevo · Proyecto 2026','3 pabellones · 6 retos','Entrar a la experiencia'],
    ['Firewall Defender','','Controla el escudo de Cipo y bloquea cada amenaza antes de que alcance el servidor central.','Arcade en tiempo real','1 min','Jugar ahora'],
    ['Contraseña Maestra','','Crea claves imposibles de descifrar combinando símbolos, números y patrones memorables.','Lógica y memoria','1 min','Jugar ahora'],
@@ -29,9 +29,9 @@ const TX={
    ['Runner Game','Propuesta de marca','Muévete de lado a lado atrapando los tenis que caen del cielo. Suma puntos y gana descuentos.','Propuesta de cliente','25 s','Jugar demo']]},
 
  en:{rights:'© 2010–2026 Sebastián Carrera Moya · All rights reserved',legal:'Legal notice',nav:['What I create','Work','In action','Play','AI video','Process','Career','Contact'],menu:'Menu',
-  aLab:'In action',aH:'My work, <em>in motion.</em>',rec:'Showreel',
+  aLab:'In action',aD:'A video tour of web animation, interfaces, motion and AI pieces: this is how the work looks when it comes to life.',aH:'My work, <em>in motion.</em>',rec:'Showreel',
   cats:[['Development','Games','Challenges played right in the browser'],['Deliverable','Experiences','Activations for events and brands'],['Design + code','Websites','Platforms and landing pages'],['Motion','Motion','Animation and video for digital pieces']],
-  bLab:'Play',bH:'Try it <em>yourself.</em>',ready:'PLAYER 1 · READY',score:'SCORE',
+  bLab:'Play',bD:'Games I designed and built: pick one and play it right in your browser, nothing to install.',bH:'Try it <em>yourself.</em>',ready:'PLAYER 1 · READY',score:'SCORE',
   games:[['Cybersecurity Week 2026','','A full virtual fair: walk through three pavilions, step into the booths and beat six interactive challenges on phishing, deepfakes, ransomware, vishing and more. Opens in a new tab; best with sound.','New · 2026 project','3 pavilions · 6 challenges','Enter the experience'],
    ['Firewall Defender','','Control Cipo’s shield and block every threat before it reaches the central server.','Real-time arcade','1 min','Play now'],
    ['Master Password','','Build unbreakable passwords by combining symbols, numbers, and memorable patterns.','Logic & memory','1 min','Play now'],
@@ -45,8 +45,8 @@ const A=$('#s2a'),B=$('#s2b');if(!A||!B)return{stop(){}};
 let alive=true,lang=document.documentElement.lang==='en'?'en':'es';
 /* ---- estructura (una sola vez) ---- */
 A.innerHTML=`<div class="stage"><div class="grid"></div>
- <div class="top"><span class="lab"><b>04</b> — <span data-j="aLab"></span></span><span class="lab" id="jaN">01 / 04</span></div>
- <h2 class="sh disp" data-j="aH"></h2>
+ <div class="top"><span class="lab" id="jaN">01 / 04</span></div>
+ <div class="sch-wrap"><h2 class="sh disp" data-j="aH"></h2><p class="sc-d" data-j="aD"></p></div>
  <div class="jfr" id="jfr"><i class="jcn a"></i><i class="jcn b"></i><i class="jcn c"></i><i class="jcn d"></i>
   <div class="jh"><span class="jrec"><i></i><span data-j="rec"></span></span><span id="jaNow"></span></div>
   <video id="jvid" muted loop playsinline preload="none" poster="${reelPoster}"></video>
@@ -54,8 +54,8 @@ A.innerHTML=`<div class="stage"><div class="grid"></div>
   <button class="jmt" id="jmt" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="iw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ix" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
  <div class="jcats" id="jcats">${[0,1,2,3].map(i=>`<div class="jcat${i?'':' on'}"><em></em><b></b><span></span></div>`).join('')}</div></div>`;
 B.innerHTML=`<div class="stage"><div class="grid"></div>
- <div class="top"><span class="lab"><b>05</b> — <span data-j="bLab"></span></span><span class="lab" id="jbN">01 / 0${GAMES.length}</span></div>
- <h2 class="sh disp" data-j="bH"></h2>
+ <div class="top"><span class="lab" id="jbN">01 / 0${GAMES.length}</span></div>
+ <div class="sch-wrap"><h2 class="sh disp" data-j="bH"></h2><p class="sc-d" data-j="bD"></p></div>
  <div class="jgm"><ul class="jgl" id="jgl">${GAMES.map((g,i)=>`<li${i?'':' class="on"'}><span class="jth"><img alt="" loading="lazy" src="${g.img}"></span><em>0${i+1}</em><b></b><p></p><div class="jmeta"><span class="jtag"></span><span class="jtag"></span></div><a class="jplay" ${g.url?`href="${g.url}" target="_blank" rel="noopener noreferrer"`:`href="${g.path}" data-go="${g.path}"`}></a></li>`).join('')}</ul>
   <div class="jcab" aria-hidden="true"><div class="jsc">${GAMES.map((g,i)=>`<img alt="" loading="lazy" src="${g.img}"${i?'':' class="on"'}>`).join('')}</div><div class="jbar"><span data-j="ready"></span><span id="jsco"></span></div></div></div></div>`;
 const vid=$('#jvid'),fr=$('#jfr'),cats=$$('#jcats .jcat'),lis=$$('#jgl li'),imgs=$$('.jsc img'),sco=$('#jsco');

@@ -10,10 +10,10 @@ export default `<nav>
  <div class="stage">
   <div class="grid"></div><canvas id="hc"></canvas><div class="glow" id="glow"></div>
   <div class="chipp" aria-hidden="true"><div class="chipw" id="chip"><div class="tilt" id="tilt"><svg class="ly" id="L0" viewBox="-100 -100 400 400"></svg><svg class="ly" id="L1" viewBox="-100 -100 400 400"></svg><svg class="ly" id="L2" viewBox="-100 -100 400 400"></svg><svg class="ly" id="L3" viewBox="-100 -100 400 400"></svg></div><div class="spec" id="spec"></div></div></div>
-  <div class="hero-top" id="htop"><span class="lab" data-t="meta"></span></div>
+  <div class="hero-top" id="htop"></div>
   <div class="hero-txt">
    <h1 class="hero-h disp" id="hh"><span id="l1" data-t="h1"></span> <span id="l2" data-t="h2"></span> <span id="l3" class="o" data-t="h3"></span></h1>
-   <div class="hero-sub" id="hsub"><p data-t="sub"></p></div>
+   <div class="hero-sub" id="hsub"><p data-t="sub"></p><p class="hero-meta" data-u="metaH"></p></div>
   </div>
   <div class="hero-scr scr" id="hscr"><span class="lab" data-t="scroll"></span><i></i></div>
  </div>
@@ -32,28 +32,27 @@ export default `<nav>
 </section>
 
 <section class="sx" id="sc" aria-label="Code to reality"><div class="stage"><div class="grid"></div>
- <div class="top"><span class="lab"><b>02</b> — <span data-u="sclab"></span></span><span class="lab" id="cpl"></span></div>
- <h2 class="sh disp" data-u="sch"></h2>
+ <div class="top"><span class="lab" id="cpl"></span></div>
+ <div class="sch-wrap"><h2 class="sh disp" data-u="sch"></h2><p class="sc-d" data-u="scd"></p></div>
  <div class="cw" id="cw"><div class="ed"><div class="edh"><span class="tb" id="tbf">Home.jsx</span><div class="ph" id="ph"><i>IDEA</i><i>CODE</i><i>LIVE</i></div></div><pre id="code" aria-label="Code being typed"></pre><div class="term"><span id="st1"></span><span id="st2"></span></div></div>
  <div class="pvw"><div class="pv" id="pv" aria-hidden="true"><div class="pvb"><i></i><i></i><i></i><span>tuproyecto.com</span></div><div class="pbd"><div class="pn"><span class="lg"></span><a id="pa">Hablemos</a></div><h3 class="p1" id="p1"></h3><p class="pp" id="pp"></p><div class="pc"><div></div><div></div><div></div></div><span class="pb" id="pb">Hablemos</span><i class="cur"></i><span class="lv">● EN VIVO</span></div></div></div></div>
 </div></section>
 <section class="sx" id="s2" aria-label="Selected work"><div class="stage"><div class="grid"></div>
- <div class="top"><span class="lab"><b>03</b> — <span data-u="s2lab"></span></span><span class="lab" id="c2"></span></div>
- <h2 class="sh disp" data-u="s2h"></h2>
+ <div class="top"><span class="lab" id="c2"></span></div>
+ <div class="sch-wrap"><h2 class="sh disp" data-u="s2h"></h2><p class="sc-d" data-u="s2d"></p></div>
  <div class="trk" id="trk"></div><div class="bar"><i id="bar"></i></div></div></section>
 <section class="sx" id="s2a" aria-label="In action"></section>
 <section class="sx" id="s2b" aria-label="Play"></section>
 <section class="sx" id="s2c" aria-label="AI video"></section>
 <section class="sx" id="s3" aria-label="Process"><div class="stage"><div class="grid"></div>
- <div class="top"><span class="lab"><b>07</b> — <span data-u="s3lab"></span></span><span class="lab" id="c3"></span></div>
- <h2 class="sh disp" data-u="s3h"></h2>
+ <div class="top"><span class="lab" id="c3"></span></div>
+ <div class="sch-wrap"><h2 class="sh disp" data-u="s3h"></h2><p class="sc-d" data-u="s3d"></p></div>
  <div class="pr"><div class="pl" id="pl"><svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H1000" stroke="rgba(255,255,255,.14)" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path id="ppath" d="M0 45H1000" stroke="#00D4C8" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="pt" id="pt"></div></div></div></section>
 <section class="sx" id="s4" aria-label="Career"><div class="stage"><div class="grid"></div><canvas class="rtc" aria-hidden="true"></canvas>
- <div class="top"><span class="lab"><b>08</b> — <span data-u="s4lab"></span></span><span class="lab" data-u="s4meta"></span></div>
- <h2 class="sh disp" data-u="s4h" style="font-size:clamp(28px,min(4.6vw,7svh),80px)"></h2>
+ <div class="top"><span class="lab" data-u="s4meta"></span></div>
+ <div class="sch-wrap"><h2 class="sh disp" data-u="s4h"></h2><p class="sc-d" data-u="s4d"></p></div>
  <div class="tl"><div class="yr disp" id="yr">2010<small data-u="yrs"></small></div><ol class="st" id="st"></ol></div></div></section>
 <section class="end" id="fin">
- <span class="lab"><b>09</b> — <span data-u="s5lab"></span></span>
  <h2 class="disp" data-u="s5h"></h2>
  <p data-u="s5p"></p>
  <div class="cnb"><div class="cnp"><span class="lab" data-u="need"></span><div class="chs" id="gn"></div><span class="lab" data-u="when"></span><div class="chs" id="gw"></div></div>

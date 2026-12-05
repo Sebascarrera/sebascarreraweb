@@ -48,7 +48,7 @@ const S=root.querySelector('#s2c');if(!S)return{stop(){}};
 const $=s=>S.querySelector(s),$$=s=>[].slice.call(S.querySelectorAll(s));
 let lang=document.documentElement.lang==='en'?'en':'es',cur=0,chi=0;
 S.innerHTML=`<div class="stage"><div class="grid"></div>
- <div class="top"><span class="lab"><b>06</b> — <span data-v="lab"></span></span><span class="lab" id="viN">01 / 05</span></div>
+ <div class="top"><span class="lab" id="viN">01 / 05</span></div>
  <h2 class="sh disp" data-v="h"></h2>
  <div class="vib"><p class="vii" data-v="intro"></p>
   <div class="vit"><span class="lab" data-v="tools"></span><ul>${TOOLS.map(t=>`<li>${t}</li>`).join('')}</ul></div>
