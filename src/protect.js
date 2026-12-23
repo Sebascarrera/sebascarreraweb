@@ -40,7 +40,7 @@ export function installProtection() {
     .observe(document.documentElement, { childList: true, subtree: true });
 
   try {
-    console.log('%c© Sebastián Carrera Moya', 'font:700 16px sans-serif;color:#00D4C8');
+    console.log('%c© Sebastián Carrera Moya', 'font:700 16px sans-serif;color:#25D366');
     console.log('Este sitio, sus diseños, animaciones, videos y código están protegidos por derechos de autor. ' +
       'La copia o reutilización sin autorización escrita está prohibida. Licencias: sebascarreramoya@gmail.com · /aviso-legal');
   } catch (_e) { /* sin consola */ }

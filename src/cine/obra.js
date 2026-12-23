@@ -51,7 +51,7 @@ export function createObra(root, { i18n, work, aw }) {
     const reach = REACH[w.id];
     cm.querySelector('.cmm').innerHTML = media;
     cm.querySelector('.cmt').innerHTML = `<span class="lab"><b>${esc(d.tag)}</b>${d.client ? ' · ' + esc(d.client) : ''}</span><h2 class="disp">${esc(d.title)}</h2>`
-      + `<h4>${esc(tr('projects.cases.ui.challenge'))}</h4><p>${esc(d.problem)}</p><h4>${esc(tr('projects.cases.ui.solution'))}</h4><p>${esc(d.solution)}</p>`
+      + `<h3 class="cmh">${esc(tr("projects.cases.ui.challenge"))}</h3><p>${esc(d.problem)}</p><h3 class="cmh">${esc(tr("projects.cases.ui.solution"))}</h3><p>${esc(d.solution)}</p>`
       + (reach ? `<div class="cmr"><b>+${fmt(reach)}</b><span>${esc(tr('projects.cases.ui.reached'))}</span></div>` : '')
       + (stack.length ? `<div class="cms">${stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>` : '')
       + (w.live ? `<a class="cmgo" href="${w.live}" target="_blank" rel="noopener noreferrer">${esc(tr('projects.cases.ui.ctaLive'))} →</a>` : '');

@@ -34,11 +34,11 @@ function draw(t){if(!loaded||!W)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clear
     const ci=reduce?k:Math.min(RAMP.length-1,Math.max(0,k+(((CH[i]+flick*(rnd(i+flick)>.93?1:0))%3)-1)));
     if(d<1.2)cx.fillStyle='rgba(220,255,252,'+clamp(.95*m)+')';
     else if(LUM[i]>.55)cx.fillStyle='rgba(150,248,240,'+(I*.98).toFixed(3)+')';
-    else cx.fillStyle='rgba(0,212,200,'+(I*.9).toFixed(3)+')';
+    else cx.fillStyle='rgba(37,211,102,'+(I*.9).toFixed(3)+')';
     cx.fillText(RAMP[ci],px,py)}
-   if(d<16&&settle<1){let ta=1-d/16;ta=ta*ta*.5*(1-settle)*(m>.06?.5:1);if(ta>.02){cx.fillStyle='rgba(0,212,200,'+ta.toFixed(3)+')';const q=(CH[i]+flick)%RAMP.length;cx.fillText(RAMP[q>9?9+(q%9):(CH[i]%10)],px,py)}}
+   if(d<16&&settle<1){let ta=1-d/16;ta=ta*ta*.5*(1-settle)*(m>.06?.5:1);if(ta>.02){cx.fillStyle='rgba(37,211,102,'+ta.toFixed(3)+')';const q=(CH[i]+flick)%RAMP.length;cx.fillText(RAMP[q>9?9+(q%9):(CH[i]%10)],px,py)}}
   }}
- if(settle>0&&!reduce){const sy=L.y0+((t/2600)%1)*ROWS*L.ch,gr=cx.createLinearGradient(0,sy-30,0,sy+30);gr.addColorStop(0,'rgba(0,212,200,0)');gr.addColorStop(.5,'rgba(0,212,200,'+(.12*settle)+')');gr.addColorStop(1,'rgba(0,212,200,0)');cx.fillStyle=gr;cx.fillRect(L.x0,sy-30,COLS*L.cw,60)}}
+ if(settle>0&&!reduce){const sy=L.y0+((t/2600)%1)*ROWS*L.ch,gr=cx.createLinearGradient(0,sy-30,0,sy+30);gr.addColorStop(0,'rgba(37,211,102,0)');gr.addColorStop(.5,'rgba(37,211,102,'+(.12*settle)+')');gr.addColorStop(1,'rgba(37,211,102,0)');cx.fillStyle=gr;cx.fillRect(L.x0,sy-30,COLS*L.cw,60)}}
 let tk=false;aw(window,'scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;update()})}},{passive:true});
 aw(window,'resize',()=>{size();update();if(reduce)draw(0)});
 function loop(t){if(!alive)return;if(vis&&!reduce)draw(t);requestAnimationFrame(loop)}

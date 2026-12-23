@@ -47,7 +47,7 @@ export default `<nav>
 <section class="sx" id="s3" aria-label="Process"><div class="stage"><div class="grid"></div>
  <div class="top"><span class="lab" id="c3"></span></div>
  <div class="sch-wrap"><h2 class="sh disp" data-u="s3h"></h2><p class="sc-d" data-u="s3d"></p></div>
- <div class="pr"><div class="pl" id="pl"><svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H1000" stroke="rgba(255,255,255,.14)" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path id="ppath" d="M0 45H1000" stroke="#00D4C8" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="pt" id="pt"></div></div></div></section>
+ <div class="pr"><div class="pl" id="pl"><svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H1000" stroke="rgba(239,233,218,.14)" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path id="ppath" d="M0 45H1000" stroke="#25D366" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="pt" id="pt"></div></div></div></section>
 <section class="sx" id="s4" aria-label="Career"><div class="stage"><div class="grid"></div><canvas class="rtc" aria-hidden="true"></canvas>
  <div class="top"><span class="lab" data-u="s4meta"></span></div>
  <div class="sch-wrap"><h2 class="sh disp" data-u="s4h"></h2><p class="sc-d" data-u="s4d"></p></div>
@@ -58,7 +58,7 @@ export default `<nav>
  <div class="cnb"><div class="cnp"><span class="lab" data-u="need"></span><div class="chs" id="gn"></div><span class="lab" data-u="when"></span><div class="chs" id="gw"></div></div>
  <div class="cnp"><span class="lab"><b data-u="ready"></b></span><div class="msg" id="msg"></div><div class="bt"><a class="pri" id="wa" href="https://wa.me/573133510006" target="_blank" rel="noopener">WhatsApp</a><a id="ml" href="mailto:sebascarreramoya@gmail.com">Email</a></div>
  <div class="cp"><span>+57 313 351 0006 <button data-cp="+573133510006" data-u="copy"></button></span><span>sebascarreramoya@gmail.com <button data-cp="sebascarreramoya@gmail.com" data-u="copy"></button></span></div></div></div>
- <div class="ft"><span class="lab" data-j="rights"></span><span class="lab" data-u="foot"></span><a class="lab jlegal" href="/aviso-legal" data-go="/aviso-legal" data-j="legal"></a></div>
+ <footer class="ft"><span class="lab" data-j="rights"></span><span class="lab" data-u="foot"></span><a class="lab jlegal" href="/aviso-legal" data-go="/aviso-legal" data-j="legal"></a></footer>
 </section>
 
 </main>
