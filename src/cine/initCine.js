@@ -238,6 +238,8 @@ let lang=document.documentElement.lang==='en'?'en':'es',sel=new Set(),when=null;
 const $$=s=>root.querySelector(s);
 function r2(){const u=U[lang];lang=document.documentElement.lang==='en'?'en':'es';const t=U[lang];
  root.querySelectorAll('[data-u]').forEach(e=>{const v=t[e.dataset.u];if(v!=null)e.innerHTML=v});
+ const AL={es:{s0:'Apertura',s1:'Qué creo',sc:'Del código a la realidad',s2:'Obra seleccionada',s2a:'En acción',s2b:'Juega',s2c:'Video con IA',s3:'Proceso',s4:'Trayectoria',fin:'Contacto'},en:{s0:'Opening',s1:'What I create',sc:'Code to reality',s2:'Selected work',s2a:'In action',s2b:'Play',s2c:'AI video',s3:'Process',s4:'Career',fin:'Contact'}}[lang];
+ Object.keys(AL).forEach(id=>{const el=root.querySelector('#'+id);if(el)el.setAttribute('aria-label',AL[id])});
  obra.render();
  $$('#pt').innerHTML=t.steps.map((s,i)=>`<div><span class="lab"><b>0${i+1}</b></span><h3 class="disp">${s[0]}</h3><p>${s[1]}</p></div>`).join('');
  $$('#pl').querySelectorAll('.nd').forEach(n=>n.remove());t.steps.forEach((_,i)=>{const n=document.createElement('div');n.className='nd';n.style.left=(12.5+i*25)+'%';n.textContent='0'+(i+1);$$('#pl').appendChild(n)});

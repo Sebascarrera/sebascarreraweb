@@ -20,7 +20,7 @@
 .cine .cd .tg span,.cine .jtag,.cine .vit li,.cine .vic .jtag{font-family:Imperia,Archivo,Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em}
 .cine .vit li{font-size:12px}
 .cine .jl a,.cine .brand span{white-space:nowrap}
-@media(min-width:1100px) and (max-width:1279px){.cine .jl{gap:14px}.cine .jl a{font-size:10px;letter-spacing:.08em}.cine .brand span{font-size:10px;letter-spacing:.08em}}
+@media(min-width:1100px) and (max-width:1279px){.cine .jl{gap:16px}.cine .jl a{font-size:10px;letter-spacing:.08em}.cine .brand span{font-size:10px;letter-spacing:.08em}}
 @media(min-width:760px) and (max-width:1099px){.cine .brand span{font-size:10px;letter-spacing:.1em}}
 /* Títulos de listas: Juega, En acción, Video IA */
 .cine .jgl b{font-family:Imperia,Archivo,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(16px,1.95vw,31px);line-height:1.1;letter-spacing:-.005em}
@@ -161,7 +161,7 @@
 @media(max-width:760px){.cine .hero-txt .hero-sub p.hero-meta{font-size:13px;max-width:30em;margin-inline:auto}}
 
 /* ---- «Scroll para explorar»: Imperia + pulso de luz para invitar a bajar ---- */
-.cine .hero-scr{gap:14px}
+.cine .hero-scr{gap:16px}
 .cine .hero-scr .lab{font-family:Imperia,Archivo,Inter,sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(12px,.95vw,14px);letter-spacing:.24em;color:var(--acc);animation:cn-pulse 2.4s ease-in-out infinite}
 .cine .hero-scr i{animation:cn-sc 2s ease-in-out infinite,cn-pulse-i 2.4s ease-in-out infinite}
 @keyframes cn-pulse{0%,100%{opacity:.5;text-shadow:0 0 0 rgba(0,212,200,0)}50%{opacity:1;text-shadow:0 0 6px rgba(0,212,200,.95),0 0 20px rgba(0,212,200,.65),0 0 38px rgba(0,212,200,.35)}}
@@ -183,7 +183,7 @@
 .cine #sc .sc-d{margin:clamp(8px,1.4svh,14px) 0 0;max-width:110ch;color:var(--mut);font-size:clamp(13px,1.05vw,16px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){
  .cine #sc .sch-wrap{top:calc(68px + env(safe-area-inset-top,0px))}
- .cine #sc .sc-d{font-size:13px;max-width:none;margin-top:6px}
+ .cine #sc .sc-d{font-size:13px;max-width:none;margin-top:8px}
  .cine .cw{top:calc(176px + env(safe-area-inset-top,0px))}
 }
 .cine.calm #sc .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 28px var(--gut)}
@@ -195,7 +195,7 @@
 .cine #s2 .sc-d{margin:clamp(8px,1.4svh,14px) 0 0;max-width:110ch;color:var(--mut);font-size:clamp(13px,1.05vw,16px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){
  .cine #s2 .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 18px var(--gut)}
- .cine #s2 .sc-d{font-size:13px;max-width:none;margin-top:6px}
+ .cine #s2 .sc-d{font-size:13px;max-width:none;margin-top:8px}
 }
 .cine.calm #s2 .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 28px var(--gut)}
 
@@ -206,7 +206,7 @@
 .cine #s2a .sc-d{margin:clamp(8px,1.4svh,14px) 0 0;max-width:110ch;color:var(--mut);font-size:clamp(13px,1.05vw,16px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){
  .cine #s2a .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 18px var(--gut)}
- .cine #s2a .sc-d{font-size:13px;max-width:none;margin-top:6px}
+ .cine #s2a .sc-d{font-size:13px;max-width:none;margin-top:8px}
 }
 .cine.calm #s2a .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 28px var(--gut)}
 
@@ -217,7 +217,7 @@
 .cine #s2b .sc-d{margin:clamp(8px,1.4svh,14px) 0 0;max-width:110ch;color:var(--mut);font-size:clamp(13px,1.05vw,16px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){
  .cine #s2b .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 18px var(--gut)}
- .cine #s2b .sc-d{font-size:13px;max-width:none;margin-top:6px}
+ .cine #s2b .sc-d{font-size:13px;max-width:none;margin-top:8px}
 }
 .cine.calm #s2b .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 28px var(--gut)}
 
@@ -228,7 +228,7 @@
 .cine #s3 .sc-d{margin:clamp(8px,1.4svh,14px) 0 0;max-width:110ch;color:var(--mut);font-size:clamp(13px,1.05vw,16px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){
  .cine #s3 .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 18px var(--gut)}
- .cine #s3 .sc-d{font-size:13px;max-width:none;margin-top:6px}
+ .cine #s3 .sc-d{font-size:13px;max-width:none;margin-top:8px}
 }
 .cine.calm #s3 .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 28px var(--gut)}
 
@@ -239,7 +239,7 @@
 .cine #s4 .sc-d{margin:clamp(8px,1.4svh,14px) 0 0;max-width:110ch;color:var(--mut);font-size:clamp(13px,1.05vw,16px);line-height:1.45;text-wrap:balance}
 @media(max-width:760px){
  .cine #s4 .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 18px var(--gut)}
- .cine #s4 .sc-d{font-size:13px;max-width:none;margin-top:6px}
+ .cine #s4 .sc-d{font-size:13px;max-width:none;margin-top:8px}
 }
 .cine.calm #s4 .sch-wrap{position:relative;top:auto;left:auto;right:auto;margin:0 var(--gutr) 28px var(--gut)}
 @media(min-width:761px){.cine #s4 .tl{padding-top:calc(190px + env(safe-area-inset-top,0px))}}
@@ -257,3 +257,38 @@
 .cine .cd p,.cine .jgl p,.cine .vib1 small,.cine .st span{line-height:1.6}
 .cine .end p,.cine .vii{line-height:1.7;max-width:62ch}
 .cine .lab{line-height:1.4}
+
+/* ======== Accesibilidad: contraste, foco y movimiento ======== */
+/* Estados inactivos: antes 25–38 % de opacidad (contraste 2–3 : 1); ahora legibles y la diferencia la marca el acento y la escala */
+.cine .blk{opacity:.62}
+.cine .st li{opacity:.6}
+.cine .jcat{opacity:.62}
+.cine .blk:not(.on):hover{opacity:.82}
+@media(max-width:760px){.cine .blk{opacity:.7}.cine .st li{opacity:1}}
+.cine .blk:not(.on) .d small{color:var(--txt)}
+/* Foco de teclado visible en todo lo interactivo */
+.cine .blk:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.cine .cd:focus-visible,.cine [tabindex]:focus-visible,.cine summary:focus-visible,.cine input:focus-visible,.cine textarea:focus-visible,.cine select:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* Movimiento reducido: sin animaciones continuas */
+.cine.calm *,.cine.calm *::before,.cine.calm *::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.cine *,.cine *::before,.cine *::after{animation:none!important;scroll-behavior:auto!important}}
+
+/* ======== Espaciado: escala base de 4/8 px ======== */
+.cine{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px}
+
+/* ======== Zonas táctiles (mínimo 44 px) y estados ======== */
+.cine .lang button,.cine .cp button,.cine .cta,.cine .jlegal,.cine .nr a.l{position:relative}
+.cine .lang button::after,.cine .cp button::after,.cine .cta::after,.cine .jlegal::after,.cine .nr a.l::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:max(100%,44px);transform:translateY(-50%)}
+.cine .jm{position:relative}
+.cine .jm::after{content:"";position:absolute;inset:-6px -4px}
+.cine .ch{min-height:44px}
+.cine .jmt{width:44px;height:44px}
+@media(pointer:coarse){
+ .cine .bt a,.cine .pv.k-btnst .pb{min-height:48px}
+ .cine .cmth button{min-width:56px;min-height:44px}
+}
+/* hover solo donde existe puntero; presión visible en táctil y ratón */
+.cine .cta,.cine .bt a,.cine .ch,.cine .lang button,.cine .cp button,.cine .jm,.cine .jpl,.cine .jmt,.cine .cd{transition:transform .15s,background-color .2s,border-color .2s,color .2s,opacity .2s}
+.cine .cta:active,.cine .bt a:active,.cine .ch:active,.cine .lang button:active,.cine .jm:active,.cine .jmt:active{transform:scale(.97)}
+.cine .cd:active{transform:scale(.995)}
+@media(hover:hover){.cine .ch:hover{border-color:var(--acc);color:var(--acc)}.cine .bt a:not(.pri):hover{border-color:var(--acc)}}
