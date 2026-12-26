@@ -62,7 +62,7 @@ const vid=$('#jvid'),fr=$('#jfr'),cats=$$('#jcats .jcat'),lis=$$('#jgl li'),imgs
 let aa=0,bb=0,score=0;const NO=[0,1,2,4,3,5,6,7];/* orden del menú: Video IA va antes de Juega */
 function texts(){lang=document.documentElement.lang==='en'?'en':'es';const t=TX[lang];
  root.querySelectorAll('[data-j]').forEach(e=>{const v=t[e.dataset.j];if(v!=null)e.innerHTML=v});
- $$('#jl a').forEach((a,i)=>a.textContent=t.nav[NO[i]]);$$('#jmenu a').forEach((a,i)=>{a.querySelector('span').textContent=t.nav[NO[i]]});
+ $$('#jl a').forEach((a,i)=>a.textContent=t.nav[NO[i]]);$$('#jmenu a:not(.ng)').forEach((a,i)=>{a.querySelector('span').textContent=t.nav[NO[i]]});
  $('#jm').setAttribute('aria-label',t.menu);
  cats.forEach((c,i)=>{const d=t.cats[i];c.querySelector('em').textContent=d[0];c.querySelector('b').textContent=d[1];c.querySelector('span').textContent=d[2]});
  lis.forEach((l,i)=>{const g=t.games[i];l.querySelector('b').innerHTML=g[0]+(g[1]?' <small class="jsub">'+g[1]+'</small>':'');l.querySelector('p').textContent=g[2];const tg=l.querySelectorAll('.jtag');tg[0].textContent=g[3];tg[1].textContent=g[4];l.querySelector('.jplay').textContent=g[5]+(GAMES[i].url?' ↗':' →')});

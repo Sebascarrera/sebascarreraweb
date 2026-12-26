@@ -1,6 +1,9 @@
 /* Lógica de la portada cinematográfica (scroll, chip, escenas). Código imperativo aislado en root. */
 /* eslint-disable */
 import { createObra } from './obra.js';
+import { createGuia, ejemplo } from './guia.js';
+import { createChipLienzo } from './chipLienzo.js';
+import { ritmo } from './laminas.js';
 import { createRetrato } from './retrato.js';
 import { createJuega } from './juega.js';
 import { createVideoIA } from './videoia.js';
@@ -17,6 +20,7 @@ const retrato=createRetrato(root,{aw});
 const juega=createJuega(root,{aw,go});
 const vidia=createVideoIA(root);
 const rostros=createRostros(root,{aw});
+const guia=createGuia(root,{aw});
 
 const $=s=>root.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=760;
@@ -40,21 +44,21 @@ const fw=t=>{const i=t.indexOf(' ');return i<0?'<em>'+t+'</em>':'<em>'+t.slice(0
 function render(){
  document.documentElement.lang=lang;
  root.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);
- blocks.innerHTML=B[lang].map((b,i)=>`<div class="blk${i===active?' on':''}" tabindex="0" role="button" aria-pressed="${i===active}"><div class="row"><span class="n">0${i+1}</span><h3 class="disp">${fw(b[0])}</h3></div><div class="d"><div><p>${b[1]}</p><small>${lang==='es'?'En el portafolio':'In the portfolio'}: <b>${b[2]}</b></small></div></div></div>`).join('');
+ blocks.innerHTML=B[lang].map((b,i)=>`<div class="blk${i===active?' on':''}"><div class="row" tabindex="0" role="button" aria-pressed="${i===active}"><span class="n">0${i+1}</span><h3 class="disp">${fw(b[0])}</h3></div><div class="d"><div><p>${b[1]}</p><small>${lang==='es'?'En el portafolio':'In the portfolio'}: <b>${b[2]}</b></small><button class="bx l" type="button" data-ver="${[11,8,12,9][i]}"><span>${ejemplo()}</span></button></div></div></div>`).join('');
  setFig();
  root.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 }
 function setFig(){const b=B[lang][active];$('#fl1').textContent=b[3];$('#fl2').textContent=b[4];$('#cnt').textContent='0'+(active+1)+' / 04';
  root.querySelectorAll('#idx i').forEach((e,i)=>e.classList.toggle('on',i===active));
- root.querySelectorAll('.blk').forEach((e,i)=>{e.classList.toggle('on',i===active);e.setAttribute('aria-pressed',i===active)});if(reduce)drawV(3)}
+ root.querySelectorAll('.blk').forEach((e,i)=>{e.classList.toggle('on',i===active);e.querySelector('.row').setAttribute('aria-pressed',i===active)});if(reduce)drawV(3)}
 root.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('language',lang)}catch(_e){}i18n.changeLanguage(lang);try{if(/^\/(en\/?)?$/.test(location.pathname))history.replaceState(history.state,'',(lang==='en'?'/en/':'/')+location.hash)}catch(_e){}render()});
 function goBlk(k){if(k<0||k>3)return;if(mob()||reduce){active=k;setFig();const b=blocks.children[k];if(b&&!reduce)scrollTo({top:scrollY+b.getBoundingClientRect().top-(innerHeight*.62-b.offsetHeight*.35),behavior:'smooth'});return}
  const r1=s1.getBoundingClientRect(),H=r1.height-innerHeight;scrollTo({top:scrollY+r1.top+H*((k+.5)/4),behavior:'smooth'})}
-blocks.addEventListener('click',e=>goBlk([...blocks.children].indexOf(e.target.closest('.blk'))));
-blocks.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const k=[...blocks.children].indexOf(e.target.closest('.blk'));if(k>=0){e.preventDefault();goBlk(k)}}});
+blocks.addEventListener('click',e=>e.target.closest('.bx')||goBlk([...blocks.children].indexOf(e.target.closest('.blk'))));
+blocks.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.row')){const k=[...blocks.children].indexOf(e.target.closest('.blk'));if(k>=0){e.preventDefault();goBlk(k)}}});
 root.querySelectorAll('#idx i').forEach((e,k)=>{e.setAttribute('role','button');e.setAttribute('aria-label','0'+(k+1));e.tabIndex=0;e.addEventListener('click',()=>goBlk(k));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();goBlk(k)}})});
 /* ---------- chip: 4 capas con profundidad ---------- */
-const layers=[...root.querySelectorAll('.ly')],tiltEl=$('#tilt'),specEl=$('#spec');
+const chip=$('#chip'),layers=[...root.querySelectorAll('.ly')],tiltEl=$('#tilt'),specEl=$('#spec');
 (function(){
  const A='#00D4C8',N=14,pins=[...Array(N).keys()].map(i=>62+i*(76/(N-1)));
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -177,26 +181,27 @@ function drawV(t){if(!vis1)return;vx.clearRect(0,0,VW,VH);if(lastMode!==active){
   const nb=Math.floor(rp*30);for(let k=0;k<nb;k++){const row=Math.floor(k/10),col=k%10,ww=(18+((k*37)%34))*u*(W/700+.4);const bx=x+56*u+col*(w-60*u)/10*.98,yy=by+row*14*u+4*u;if(bx+ww>x+w)continue;vx.fillStyle=k===nb-1?'#EFE9DA':AC(.55);vx.fillRect(bx,yy,Math.min(ww,(w-60*u)/10-6*u),6*u)}
   vx.globalAlpha=g;tx(es?'RESPUESTA · '+(R(ph,.58,.92)*.8).toFixed(1)+' s':'RESPONSE · '+(R(ph,.58,.92)*.8).toFixed(1)+' s',x,H*.86,9,AC(.7));tx(es?'IA · AVATARES · AUTOMATIZACIÓN':'AI · AVATARS · AUTOMATION',x+w,H*.86,9,AC(.6),'right')}
  vx.globalAlpha=1;vx.textBaseline='alphabetic'}
-/* Zoom del chip en vectorial: en vez de escalar una textura (se pixela con escalas grandes en GPU/retina),
- * se amplía el viewBox de cada capa SVG, así el navegador lo dibuja nítido a la resolución real de pantalla. */
-let vz=false,cwC=0;
-const VB0='-100 -100 400 400';
-function leaveVz(){vz=false;chip.classList.remove('vz');chip.style.removeProperty('--k');layers.forEach(l=>{l.setAttribute('viewBox',VB0);const t=l.style;t.width=t.height=t.left=t.top=''})}
+/* Zoom del chip: al acercarse, un solo lienzo del tamaño de la pantalla dibuja el chip en vector (chipLienzo.js).
+ * Quieto, el SVG no se redibuja: sus piezas móviles van en lienzos con la misma profundidad de cada capa. */
+let vz=false,cwC=0,zS=null;const lienzo=createChipLienzo(layers),cZ=document.createElement('canvas');cZ.className='chipz';cZ.setAttribute('aria-hidden','true');cZ.hidden=true;$('.chipp').after(cZ);
+const movs=reduce?[]:[1,2,3].map(i=>{const c=document.createElement('canvas');c.className='ly lym';layers[i].after(c);return c});
+if(!reduce){lienzo.lee();chip.classList.add('lz')}/* .lz esconde en el SVG lo que ahora pintan los lienzos */
+function leaveVz(){vz=false;chip.style.visibility='';cZ.hidden=true}
 function zoomChip(sc,tx,ty){
+ if(!cwC)cwC=chip.offsetWidth;zS={sc,tx,ty};
  if(sc<1.06){if(vz)leaveVz();chip.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${sc})`;return}
- if(!cwC)cwC=chip.offsetWidth;
- if(!vz){vz=true;chip.style.setProperty('--k',(200/cwC).toFixed(5));chip.classList.add('vz')}
- chip.style.transform=`translate3d(${tx}px,${ty}px,0)`;
- const vw=innerWidth,vh=innerHeight,S=Math.min(6000,Math.ceil(2*Math.hypot(vw/2+Math.abs(tx),vh/2+Math.abs(ty))+60)),span=200*S/(cwC*sc),o=100-span/2,vb=o.toFixed(3)+' '+o.toFixed(3)+' '+span.toFixed(3)+' '+span.toFixed(3),pos=((cwC-S)/2).toFixed(1)+'px',sz=S+'px';
- layers.forEach(l=>{l.setAttribute('viewBox',vb);const t=l.style;t.width=t.height=sz;t.left=t.top=pos})}
+ if(!vz){vz=true;chip.style.visibility='hidden';cZ.hidden=false;pintaChip(performance.now())}}
+let luz=[.5,.45],kzV=0,ctV=1,cfV=1,aV=1;
+function pintaChip(now){if(!vis0||reduce||!cwC)return;const t=now/1000;
+ if(vz){if(aV>.01&&!root.classList.contains('en-acto'))lienzo.zoom(cZ,{...zS,tam:cwC,a:aV,kz:kzV,ct:ctV,cf:cfV,luz:matchMedia('(hover:none)').matches?null:luz},t)}
+ else movs.forEach((c,i)=>lienzo.movil(c,i+1,t,cwC))}
 /* ---------- scroll ---------- */
-const s0=$('#s0'),s1=$('#s1'),chip=$('#chip'),glow=$('#glow'),l1=$('#l1'),l2=$('#l2'),l3=$('#l3'),htop=$('#htop'),hsub=$('#hsub'),hscr=$('#hscr');
+const s0=$('#s0'),s1=$('#s1'),glow=$('#glow'),l1=$('#l1'),l2=$('#l2'),l3=$('#l3'),htop=$('#htop'),hsub=$('#hsub'),hscr=$('#hscr');
 function upd(){
- if(reduce){return}
+ if(reduce){const m=mob();chip.style.transform=`translate3d(${m?0:innerWidth*.245}px,${-innerHeight*(m?.19:.03)}px,0)`;return}
  const vh=innerHeight,vw=innerWidth,r0=s0.getBoundingClientRect();p0=clamp(-r0.top/(r0.height-vh));vis0=r0.bottom>0;
- const e=ease(clamp(p0/.55)),sc=1+Math.pow(p0,2.1)*(mob()?22:19),ox=mob()?0:vw*.245,oy=mob()?-vh*.13:-vh*.03;
- zoomChip(sc,ox*(1-e),oy*(1-e));chip.style.opacity=1-clamp((p0-.9)/.1);
- const kz=clamp((p0-.4)/.34),mi=$('#micro');if(mi){mi.style.opacity=kz;mi.setAttribute('transform',`translate(100 100) scale(${lerp(.72,1,kz)}) translate(-100 -100)`);$('#ctext').style.opacity=1-clamp((p0-.36)/.18);$('#cframe').style.opacity=1-kz*.6}
+ const e=ease(clamp(p0/.55)),sc=1+Math.pow(p0,2.1)*(mob()?22:19),ox=mob()?0:vw*.245,oy=mob()?-vh*.19:-vh*.03;
+ zoomChip(sc,ox*(1-e),oy*(1-e));aV=1-clamp((p0-.9)/.1);kzV=clamp((p0-.4)/.34);ctV=1-clamp((p0-.36)/.18);cfV=1-kzV*.6;
  const f=clamp(p0/.4);l1.style.transform=`translate3d(${-p0*vw*.22}px,${-p0*vh*.16}px,0)`;l2.style.transform=`translate3d(${p0*vw*.12}px,0,0)`;l3.style.transform=`translate3d(${-p0*vw*.2}px,${p0*vh*.16}px,0)`;
  [l1,l2,l3].forEach(x=>x.style.opacity=1-f);htop.style.opacity=hscr.style.opacity=1-clamp(p0/.25);hsub.style.opacity=1-f;
  glow.style.opacity=clamp((p0-.35)/.5);
@@ -205,35 +210,39 @@ function upd(){
 }
 let tick=false,stT=0;aw(window,'scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;upd()})}clearTimeout(stT);stT=setTimeout(upd,150)},{passive:true});
 aw(window,'resize',()=>{cwC=0;if(vz)leaveVz();sizeH();sizeV();upd()});
+/* lo que no está en pantalla no se anima */
+layers.forEach(l=>{if(!reduce&&l.pauseAnimations)l.pauseAnimations()});
+const fueraIO=new IntersectionObserver(en=>en.forEach(e=>{const f=!e.isIntersecting;e.target.classList.toggle('fuera',f);e.target.querySelectorAll('svg').forEach(v=>{if(!v.classList.contains('ly')&&v.pauseAnimations)f?v.pauseAnimations():v.unpauseAnimations()})}),{rootMargin:'120px 0px'});
+root.querySelectorAll('section').forEach(x=>fueraIO.observe(x));
 new IntersectionObserver(en=>{vis1=en[0].isIntersecting},{threshold:0}).observe(s1);
-const Z=[-80,-34,0,64],BZ=[-460,-220,0,300],PD=1500;let boot=reduce?0:1,t0b=performance.now(),tX=0,tY=0,gX=0,gY=0,flatDone=false;
+const Z=[-80,-34,0,64],BZ=[-460,-220,0,300],PD=1500;let boot=reduce?0:1,t0b=performance.now(),tX=0,tY=0,gX=0,gY=0,flatDone=false,estZ='',estT='';
 aw(root,'prologo-fin',()=>{t0b=performance.now()});
-aw(window,'pointermove',e=>{gX=-(e.clientY/innerHeight-.5)*13;gY=(e.clientX/innerWidth-.5)*18;specEl.style.setProperty('--sx',(e.clientX/innerWidth*100)+'%');specEl.style.setProperty('--sy',(e.clientY/innerHeight*100)+'%')},{passive:true});
+aw(window,'pointermove',e=>{if(!vis0)return;luz=[e.clientX/innerWidth,e.clientY/innerHeight];gX=-(e.clientY/innerHeight-.5)*13;gY=(e.clientX/innerWidth-.5)*18;specEl.style.setProperty('--sx',(e.clientX/innerWidth*100)+'%');specEl.style.setProperty('--sy',(e.clientY/innerHeight*100)+'%')},{passive:true});
 function depth(now){const flat=clamp(p0/.05);if(!reduce)boot=Math.max(0,1-(now-t0b)/2200);const eb=Math.pow(boot,2.2);
- if(flat>=1){if(!flatDone){layers.forEach(l=>{l.style.transform='none';l.style.opacity=1});tiltEl.style.transform='none';flatDone=true}return}flatDone=false;
+ if(flat>=1){if(!flatDone){layers.concat(movs).forEach(l=>{l.style.transform='none';l.style.opacity=1});tiltEl.style.transform='none';estZ=estT='';flatDone=true}return}flatDone=false;
  tX+=(gX-tX)*.06;tY+=(gY-tY)*.06;
- layers.forEach((l,i)=>{const z=(Z[i]+BZ[i]*eb)*(1-flat),c=(PD-z)/PD;l.style.transform=`translateZ(${z.toFixed(1)}px) scale(${c.toFixed(4)})`;l.style.opacity=i===2?1:(1-eb*.75)});
- tiltEl.style.transform=`rotateX(${((eb*52+tX)*(1-flat)).toFixed(2)}deg) rotateY(${((tY-eb*14)*(1-flat)).toFixed(2)}deg)`;
+ const est=eb.toFixed(3)+flat.toFixed(3);if(est!==estZ){estZ=est;layers.forEach((l,i)=>{const z=(Z[i]+BZ[i]*eb)*(1-flat),c=(PD-z)/PD,tr=`translateZ(${z.toFixed(1)}px) scale(${c.toFixed(4)})`,o=i===2?1:(1-eb*.75),m=movs[i-1];l.style.transform=tr;l.style.opacity=o;if(m){m.style.transform=tr;m.style.opacity=o}})}
+ const til=`rotateX(${((eb*52+tX)*(1-flat)).toFixed(2)}deg) rotateY(${((tY-eb*14)*(1-flat)).toFixed(2)}deg)`;if(til!==estT)tiltEl.style.transform=estT=til;
  specEl.style.opacity=(1-flat)*(1-eb)}
 let rzF=0;const rzRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{cancelAnimationFrame(rzF);rzF=requestAnimationFrame(()=>{sizeH();sizeV()})}):null;if(rzRO){rzRO.observe(hc);rzRO.observe(vc)}
-function loop(now){if(!alive)return;if(Math.min(2,devicePixelRatio||1)!==dpr){sizeH();sizeV()}depth(now);drawH();drawV(now/1000);requestAnimationFrame(loop)}
+function loop(now){if(!alive)return;if(Math.min(2,devicePixelRatio||1)!==dpr){sizeH();sizeV()}if(vis0){depth(now);ritmo(now);pintaChip(now)}drawH();drawV(now/1000);requestAnimationFrame(loop)}
 render();sizeH();sizeV();upd();
 if(!reduce)requestAnimationFrame(loop);else{vis0=true;vis1=true;drawH();depth(0);drawV(3)}
 
 
 /* ---------- escenas 02–05 ---------- */
 (function(){
-const U={es:{scd:'Mira cómo una idea se convierte en una página web real: del diseño al código y a la publicación en vivo.',metaH:'Llevamos <b>16 años</b> de experiencia con <b>+500 proyectos</b> entregados.',s1h:'Qué <em>creo</em>',sclab:'Código → realidad',sch:'Cada línea, <em>una escena.</em>',s2lab:'Obra seleccionada',s2d:'Proyectos reales de clientes, de la idea inicial al producto en producción: diseño, código y movimiento trabajando juntos.',s2h:'Ideas que <em>ya existen.</em>',s3lab:'Cómo trabajo',s3d:'Cuatro pasos claros, desde entender tu idea hasta publicarla, para que siempre sepas en qué etapa va tu proyecto.',s4d:'Desde 2010, de los primeros sitios web a experiencias interactivas, videojuegos y producciones con IA.',s3h:'Del boceto al <em>lanzamiento.</em>',s4lab:'Trayectoria',s4meta:'Desde 2010',s4h:'Dieciséis años <em>construyendo.</em>',yrs:'Años de trayectoria creativa y técnica',s5lab:'Contacto',s5h:'Hablemos de <em>tu proyecto.</em>',s5p:'Cuéntame qué quieres lograr y te respondo con una propuesta clara. Escríbeme por WhatsApp o correo.',need:'¿Qué necesitas?',when:'¿Para cuándo?',ready:'Tu mensaje, listo',copy:'Copiar',copied:'Copiado',foot:'Diseño · Código · Motion · IA',
+const U={es:{scd:'Mira cómo una idea se convierte en una página web real: del diseño al código y a la publicación en vivo.',metaH:'Llevamos <b>16 años</b> de experiencia con <b>+500 proyectos</b> entregados.',s1h:'Qué <em>creo</em>',sclab:'Código → realidad',sch:'Cada línea, <em>una escena.</em>',s2lab:'Obra seleccionada',s2d:'Proyectos reales de clientes, de la idea inicial al producto en producción: diseño, código y movimiento trabajando juntos.',s2h:'Ideas que <em>ya existen.</em>',s3lab:'Cómo trabajo',s3d:'Cuatro pasos claros, desde entender tu idea hasta publicarla, para que siempre sepas en qué etapa va tu proyecto.',s4d:'Desde 2010, de los primeros sitios web a experiencias interactivas, videojuegos y producciones con IA.',s3h:'Del boceto al <em>lanzamiento.</em>',s4lab:'Trayectoria',s4meta:'Desde 2010',s4h:'Dieciséis años <em>construyendo.</em>',yrs:'Años de trayectoria creativa y técnica',s5lab:'Contacto',s5h:'Hablemos de <em>tu proyecto.</em>',s5p:'Cuéntame qué quieres lograr y te respondo con una propuesta clara. Escríbeme por WhatsApp o correo.',need:'¿Qué necesitas?',when:'¿Para cuándo?',bwa:'WhatsApp',bml:'Correo',ready:'Tu mensaje ya está escrito: envíalo por',copy:'Copiar',copied:'Copiado',foot:'Diseño · Código · Motion · IA',
  cards:[['Mundo Colmena','Landing y juego educativo interactivo, con React y animación.',['Web','Juego']],['Colmena Route Game','Experiencia de carrera en 3D pensada como punto de encuentro.',['3D','Juego']],['UKCOL Vida Silvestre','Juego para pantallas touch que enseña de forma amigable.',['Touch','Educativo']],['GoGo Racing','Experiencia interactiva para concesionarios: nostalgia y tecnología.',['Interactivo','Retail']],['Host virtual con IA','Avatar generado con inteligencia artificial en una experiencia audiovisual interactiva.',['IA','Audiovisual']],['Stand BOOST™','Mentor Breast Canada · Ontario. Backwall 3D, videos de pantallas laterales y counter, diseñados desde cero.',['Cliente internacional','Diseño']]],bigs:['','','','','','+1.000 personas'],
  steps:[['Entender','Escucho la idea, el objetivo y a quién va dirigida.'],['Diseñar','Estructura, interfaz y movimiento antes de escribir código.'],['Construir','Desarrollo en React, 3D e IA, con diseño y código en un solo flujo.'],['Lanzar','Publicación, pruebas en dispositivos reales y ajustes finales.']],
  stages:[['2010','Moya Producciones','Diseñador gráfico'],['2012','Singularcom','Diseñador gráfico'],['2016','Imperia Software Solutions','CEO'],['2022','Freelance','Diseñador y desarrollador front-end'],['2024','Mentor Canada','Diseñador']],
- needs:['un sitio web o app','una demo o juego interactivo','diseño UI/UX','video o motion','alguien que lidere el equipo','integrar IA a mi producto'],needL:['Sitio web / app','Demo o juego','Diseño UI/UX','Video / Motion','Liderar equipo','Con IA'],whens:['lo antes posible','en las próximas semanas','aún lo estoy explorando'],whenL:['Urgente','Próximas semanas','Explorando'],
+ needs:['un sitio web o app','una demo o juego interactivo','diseño UI/UX','video o motion','alguien que lidere el equipo','integrar IA a mi producto','mejorar mi página actual: que sea más rápida y traiga clientes'],needL:['Sitio web / app','Demo o juego','Diseño UI/UX','Video / Motion','Liderar equipo','Con IA','Mejorar mi página'],whens:['lo antes posible','en las próximas semanas','aún lo estoy explorando'],whenL:['Urgente','Próximas semanas','Explorando'],
  msg:(n,w)=>'Hola Sebastián, vi tu portafolio. Necesito '+(n.length?n.join(', ').replace(/, ([^,]*)$/,' y $1'):'un proyecto')+(w?', '+w:'')+'.\n\nTe cuento más: '},
- en:{scd:'Watch an idea turn into a real website: from design to code to going live.',metaH:'<b>16 years</b> of experience and <b>500+ projects</b> delivered.',s1h:'What I <em>create</em>',sclab:'Code → reality',sch:'Every line, <em>a scene.</em>',s2lab:'Selected work',s2d:'Real client projects, from the first idea to a live product: design, code and motion working together.',s2h:'Ideas that <em>already exist.</em>',s3lab:'How I work',s3d:'Four clear steps, from understanding your idea to launching it, so you always know where your project stands.',s4d:'Since 2010, from the first websites to interactive experiences, games and AI productions.',s3h:'From sketch to <em>launch.</em>',s4lab:'Career',s4meta:'Since 2010',s4h:'Sixteen years <em>building.</em>',yrs:'Years of creative and technical career',s5lab:'Contact',s5h:"Let's talk about <em>your project.</em>",s5p:"Tell me what you want to achieve and I'll reply with a clear proposal. Reach me on WhatsApp or email.",need:'What do you need?',when:'When?',ready:'Your message, ready',copy:'Copy',copied:'Copied',foot:'Design · Code · Motion · AI',
+ en:{scd:'Watch an idea turn into a real website: from design to code to going live.',metaH:'<b>16 years</b> of experience and <b>500+ projects</b> delivered.',s1h:'What I <em>create</em>',sclab:'Code → reality',sch:'Every line, <em>a scene.</em>',s2lab:'Selected work',s2d:'Real client projects, from the first idea to a live product: design, code and motion working together.',s2h:'Ideas that <em>already exist.</em>',s3lab:'How I work',s3d:'Four clear steps, from understanding your idea to launching it, so you always know where your project stands.',s4d:'Since 2010, from the first websites to interactive experiences, games and AI productions.',s3h:'From sketch to <em>launch.</em>',s4lab:'Career',s4meta:'Since 2010',s4h:'Sixteen years <em>building.</em>',yrs:'Years of creative and technical career',s5lab:'Contact',s5h:"Let's talk about <em>your project.</em>",s5p:"Tell me what you want to achieve and I'll reply with a clear proposal. Reach me on WhatsApp or email.",need:'What do you need?',when:'When?',bwa:'WhatsApp',bml:'Email',ready:'Your message is ready: send it by',copy:'Copy',copied:'Copied',foot:'Design · Code · Motion · AI',
  cards:[['Mundo Colmena','Landing and interactive educational game, built with React and animation.',['Web','Game']],['Colmena Route Game','A 3D racing experience designed as a meeting point.',['3D','Game']],['UKCOL Wildlife','A game for touch screens that teaches in a friendly way.',['Touch','Educational']],['GoGo Racing','Interactive experience for dealerships: nostalgia meets technology.',['Interactive','Retail']],['AI Virtual Host','An AI-generated avatar in an interactive audiovisual experience.',['AI','Audiovisual']],['BOOST™ Stand','Mentor Breast Canada · Ontario. 3D backwall, side-screen videos and counter, designed from scratch.',['International client','Design']]],bigs:['','','','','','+1,000 people'],
  steps:[['Understand','I listen to the idea, the goal and who it is for.'],['Design','Structure, interface and motion before writing code.'],['Build','Development in React, 3D and AI, with design and code in one flow.'],['Launch','Release, testing on real devices and final tuning.']],
  stages:[['2010','Moya Producciones','Graphic designer'],['2012','Singularcom','Graphic designer'],['2016','Imperia Software Solutions','CEO'],['2022','Freelance','Front-end designer & developer'],['2024','Mentor Canada','Designer']],
- needs:['a website or app','an interactive demo or game','UI/UX design','video or motion','someone to lead the team','AI built into my product'],needL:['Website / app','Demo or game','UI/UX design','Video / Motion','Lead a team','With AI'],whens:['as soon as possible','in the coming weeks','still exploring'],whenL:['Urgent','Coming weeks','Exploring'],
+ needs:['a website or app','an interactive demo or game','UI/UX design','video or motion','someone to lead the team','AI built into my product','to improve my current website: faster and bringing clients'],needL:['Website / app','Demo or game','UI/UX design','Video / Motion','Lead a team','With AI','Improve my site'],whens:['as soon as possible','in the coming weeks','still exploring'],whenL:['Urgent','Coming weeks','Exploring'],
  msg:(n,w)=>'Hi Sebastián, I saw your portfolio. I need '+(n.length?n.join(', ').replace(/, ([^,]*)$/,' and $1'):'a project')+(w?', '+w:'')+'.\n\nMore details: '}};
 const A=['<g fill="none" stroke="#00D4C8" stroke-width="1.4" vector-effect="non-scaling-stroke">'+[...Array(20)].map((_,i)=>{const c=i%5,r=(i/5)|0,x=60+c*70+(r%2)*35,y=60+r*58;return `<path d="M${x} ${y-32}l28 16v32l-28 16l-28-16v-32z" fill="${(i*7)%5===0?'rgba(0,212,200,.35)':'none'}" stroke-opacity="${.3+(i%4)*.18}"/>`}).join('')+'</g>',
  '<g fill="none" stroke="#00D4C8" vector-effect="non-scaling-stroke" stroke-width="1.4"><path d="M200 70L20 300M200 70L120 300M200 70L280 300M200 70L380 300" stroke-opacity=".5"/>'+[88,110,142,190,260].map(y=>`<path d="M${200-(y-70)*.72} ${y}H${200+(y-70)*.72}" stroke-opacity=".25"/>`).join('')+'<path d="M200 90V300" stroke-dasharray="10 12" stroke-width="2"/></g><rect x="178" y="214" width="44" height="64" rx="8" fill="rgba(0,212,200,.3)" stroke="#00D4C8"/>',
@@ -245,7 +254,7 @@ let lang=document.documentElement.lang==='en'?'en':'es',sel=new Set(),when=null;
 const $$=s=>root.querySelector(s);
 function r2(){const u=U[lang];lang=document.documentElement.lang==='en'?'en':'es';const t=U[lang];
  root.querySelectorAll('[data-u]').forEach(e=>{const v=t[e.dataset.u];if(v!=null)e.innerHTML=v});
- const AL={es:{s0:'Apertura',s1r:'Tres rostros',s1:'Qué creo',sc:'Del código a la realidad',s2:'Obra seleccionada',s2a:'En acción',s2b:'Juega',s2c:'Video con IA',s3:'Proceso',s4:'Trayectoria',fin:'Contacto'},en:{s0:'Opening',s1r:'Three faces',s1:'What I create',sc:'Code to reality',s2:'Selected work',s2a:'In action',s2b:'Play',s2c:'AI video',s3:'Process',s4:'Career',fin:'Contact'}}[lang];
+ const AL={es:{s0:'Apertura',s1r:'Tres rostros',s1p:'¿Qué necesita tu negocio?',s1:'Qué creo',sc:'Del código a la realidad',s2:'Obra seleccionada',s2a:'En acción',s2b:'Juega',s2c:'Video con IA',s3:'Proceso',s4:'Trayectoria',fin:'Contacto'},en:{s0:'Opening',s1r:'Three faces',s1p:'What does your business need?',s1:'What I create',sc:'Code to reality',s2:'Selected work',s2a:'In action',s2b:'Play',s2c:'AI video',s3:'Process',s4:'Career',fin:'Contact'}}[lang];
  Object.keys(AL).forEach(id=>{const el=root.querySelector('#'+id);if(el)el.setAttribute('aria-label',AL[id])});
  obra.render();
  $$('#pt').innerHTML=t.steps.map((s,i)=>`<div><span class="lab"><b>0${i+1}</b></span><h3 class="disp">${s[0]}</h3><p>${s[1]}</p></div>`).join('');
@@ -258,6 +267,8 @@ function msg(){const t=U[lang],m=t.msg([...sel].sort().map(i=>t.needs[i]),when!=
  $$('#wa').href='https://wa.me/573133510006?text='+encodeURIComponent(m.trim());$$('#ml').href='mailto:sebascarreramoya@gmail.com?subject='+encodeURIComponent(lang==='es'?'Proyecto desde tu portafolio':'Project from your portfolio')+'&body='+encodeURIComponent(m)}
 $$('#gn').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));msg()});
 $$('#gw').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const i=+b.dataset.i;when=when===i?null:i;[...$$('#gw').children].forEach((c,k)=>c.setAttribute('aria-pressed',when===k));msg()});
+/* un botón «Quiero esto» de la página ya deja elegida la opción y escrito el mensaje */
+aw(root,'necesito',e=>{const n=String(e.detail||'');if(n)sel=new Set(n.split(',').map(Number));[...$$('#gn').children].forEach((c,i)=>c.setAttribute('aria-pressed',sel.has(i)));msg()});
 aw(document,'click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const t=U[lang];const done=()=>{b.textContent=t.copied;setTimeout(()=>b.textContent=t.copy,1400)};try{navigator.clipboard.writeText(b.dataset.cp).then(done,()=>{})}catch(_){}});
 root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(r2,0)));
 const pr=el=>{const r=el.getBoundingClientRect(),g=el.id==='s4'?0:innerHeight*.42;/* espera a que la escena se abra */return clamp((-r.top-g)/(r.height-innerHeight-g))};
@@ -299,5 +310,5 @@ setTexts();up();
 
 const sonido=createSonido(root,{aw});
 const actos=createActos(root,{aw});/* al final: necesita el idioma ya resuelto */
-return ()=>{alive=false;try{rzRO&&rzRO.disconnect()}catch(_e){}retrato.stop();juega.stop();vidia.stop();actos.stop();rostros.stop();sonido.stop();_off.forEach(f=>f());root.classList.remove('calm','en-acto')};
+return ()=>{alive=false;fueraIO.disconnect();try{rzRO&&rzRO.disconnect()}catch(_e){}retrato.stop();juega.stop();vidia.stop();actos.stop();rostros.stop();guia.stop();sonido.stop();_off.forEach(f=>f());root.classList.remove('calm','en-acto')};
 }

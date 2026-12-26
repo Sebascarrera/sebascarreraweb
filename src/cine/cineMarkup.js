@@ -21,6 +21,8 @@ export default `<nav>
 
 <section class="s1r" id="s1r" aria-label="Three faces"></section>
 
+<section class="s1p" id="s1p" aria-label="What do you need"></section>
+
 <section class="s1" id="s1" aria-label="What I create">
  <div class="stage">
   <div class="grid"></div>
@@ -58,7 +60,7 @@ export default `<nav>
  <h2 class="disp" data-u="s5h"></h2>
  <p data-u="s5p"></p>
  <div class="cnb"><div class="cnp"><span class="lab" data-u="need"></span><div class="chs" id="gn"></div><span class="lab" data-u="when"></span><div class="chs" id="gw"></div></div>
- <div class="cnp"><span class="lab"><b data-u="ready"></b></span><div class="msg" id="msg"></div><div class="bt"><a class="pri" id="wa" href="https://wa.me/573133510006" target="_blank" rel="noopener">WhatsApp</a><a id="ml" href="mailto:sebascarreramoya@gmail.com">Email</a></div>
+ <div class="cnp"><span class="lab"><b data-u="ready"></b></span><div class="msg" id="msg"></div><div class="bt"><a class="pri" id="wa" href="https://wa.me/573133510006" target="_blank" rel="noopener" data-u="bwa"></a><a id="ml" href="mailto:sebascarreramoya@gmail.com" data-u="bml"></a></div>
  <div class="cp"><span>+57 313 351 0006 <button data-cp="+573133510006" data-u="copy"></button></span><span>sebascarreramoya@gmail.com <button data-cp="sebascarreramoya@gmail.com" data-u="copy"></button></span></div></div></div>
  <footer class="ft"><span class="lab" data-j="rights"></span><span class="lab" data-u="foot"></span><a class="lab jlegal" href="/aviso-legal" data-go="/aviso-legal" data-j="legal"></a></footer>
 </section>

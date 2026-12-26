@@ -23,6 +23,7 @@ export function dibujaViaje(cv,{a,b,m,sal,t,en,fy=.5,fr=.004}){const d=nitidez()
 const D=document,ult=(e)=>{const n=D.createTreeWalker(e,4);let t=null,k;while((k=n.nextNode()))if(k.nodeValue.trim())t=k;if(!t)return null;const s=t.nodeValue.trimEnd().length,r=D.createRange();r.setStart(t,s-1);r.setEnd(t,s);return r.getBoundingClientRect()};
 const PARADAS={
  s1r:{c:'idea',t:r=>{let u=null;r.querySelectorAll('.rs-r s').forEach(b=>{const q=b.getBoundingClientRect();if(q.width>.5)u=[q.right,q.top+q.height/2]});return u}},
+ s1p:{c:'idea',t:r=>{const b=r.querySelector('.nl .on .nq');return b&&(q=>[q.left,q.top])(b.getBoundingClientRect())}},
  s1:{c:'idea',t:r=>{const b=r.querySelector('#blocks .on');return b&&(q=>[q.left,q.top])(b.getBoundingClientRect())}},
  sc:{c:'codigo',t:r=>{const b=r.querySelector('#code .cnr');return b&&(q=>[q.left+q.width/2,q.top+q.height/2])(b.getBoundingClientRect())}},
  s2:{c:'trazo',t:r=>{const b=r.querySelector('#bar');return b&&(q=>[q.right,q.top+q.height/2])(b.getBoundingClientRect())}},

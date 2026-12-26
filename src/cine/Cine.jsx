@@ -11,6 +11,7 @@ import './imperia.css';
 import './actos.css';
 import './rostros.css';
 import './sonido.css';
+import './guia.css';
 
 const HTML = { __html: markup };
 

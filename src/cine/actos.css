@@ -50,7 +50,7 @@
 .cine .ac-pro.out{background-color:rgba(0,0,0,0);pointer-events:none}
 .cine .ac-pro.out .pa,.cine .ac-pro.out .ptc{opacity:0;transition:opacity .45s,transform .9s;transform:scale(1.06)}
 .cine .ac-pro.out .pd{animation:none;scale:1;transform:translate(24.5vw,-3svh) scale(1.6);opacity:0;transition:transform .95s cubic-bezier(.6,0,.2,1),opacity .5s .85s}
-@media(max-width:760px){.cine .ac-pro.out .pd{transform:translateY(-13svh) scale(1.6)}}
+@media(max-width:760px){.cine .ac-pro.out .pd{transform:translateY(-19svh) scale(1.6)}}
 .cine .ac-pro.out u.t{transform:translateY(-100%)}.cine .ac-pro.out u.b{transform:translateY(100%)}
 @media(max-width:760px){.cine .ac-band{display:block}.cine .ac-card,.cine .ac-hud{display:none}}
 /* el fondo detrás de la portada también es carbón (antes asomaba el azul de la versión clásica) */

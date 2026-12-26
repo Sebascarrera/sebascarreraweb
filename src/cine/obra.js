@@ -1,6 +1,7 @@
 /* Escena "Obra seleccionada": tarjetas con las imágenes y videos reales + visor del proyecto. */
 /* eslint-disable */
 import { REACH } from './work.js';
+import { NEED_DE, quieroAsi } from './guia.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -54,7 +55,8 @@ export function createObra(root, { i18n, work, aw }) {
       + `<h3 class="cmh">${esc(tr("projects.cases.ui.challenge"))}</h3><p>${esc(d.problem)}</p><h3 class="cmh">${esc(tr("projects.cases.ui.solution"))}</h3><p>${esc(d.solution)}</p>`
       + (reach ? `<div class="cmr"><b>+${fmt(reach)}</b><span>${esc(tr('projects.cases.ui.reached'))}</span></div>` : '')
       + (stack.length ? `<div class="cms">${stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>` : '')
-      + (w.live ? `<a class="cmgo" href="${w.live}" target="_blank" rel="noopener noreferrer">${esc(tr('projects.cases.ui.ctaLive'))} →</a>` : '');
+      + (w.live ? `<a class="cmgo" href="${w.live}" target="_blank" rel="noopener noreferrer">${esc(tr('projects.cases.ui.ctaLive'))} →</a>` : '')
+      + `<a class="bx${w.live ? ' l' : ''} cmq" href="#fin" data-need="${NEED_DE[w.id] || ''}"><span>${quieroAsi()}</span></a>`;
     cm.querySelector('.cmx').setAttribute('aria-label', lang() === 'en' ? 'Close' : 'Cerrar');
     cm.hidden = false; document.documentElement.classList.add('cm-open');
     cm.querySelector('.cmb').scrollTop = 0; cm.querySelector('.cmx').focus({ preventScroll: true });
@@ -69,6 +71,9 @@ export function createObra(root, { i18n, work, aw }) {
     }
   });
   aw(document, 'keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  aw(root, 'ver-proyecto', (e) => { const i = work.findIndex((w) => w.id === e.detail.id); if (i >= 0) { lastOpener = e.detail.de; open(i); } });
+  aw(root, 'necesito', close);
 
   /* ---- tarjetas ---- */
   function render() {

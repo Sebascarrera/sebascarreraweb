@@ -223,6 +223,6 @@ function diafragma(p){const e=p.en,t=p.t;ambiente(p,e?['FOCUS · YOU','F / 2010'
 /* calidad adaptable: si el equipo no sostiene el ritmo, los lienzos bajan de resolución en vez de trabarse */
 let nit=1,lentos=0,previo=0;
 export const nitidez=()=>Math.min(2,window.devicePixelRatio||1)*nit;
-export function ritmo(n){const dt=n-previo;previo=n;if(dt>400||nit<=.5)return;lentos=dt>55?lentos+1:Math.max(0,lentos-1);if(lentos>14){lentos=0;nit=nit>.8?.7:.5}}
+export function ritmo(n){const dt=n-previo;if(dt<1)return;previo=n;if(dt>400||nit<=.5)return;lentos=dt>55?lentos+1:Math.max(0,lentos-1);if(lentos>14){lentos=0;nit=nit>.8?.7:.5}}
 export {cir,rr,poli,pol,marcas,pines,iris,objetivo,P2ruta,PTS,A,H,M,TAU};
 export const LAMINAS=[null,oficios,codigo,pruebas,camara,mando,camino,diafragma];

@@ -3,6 +3,7 @@
  * Para cambiar la historia basta con editar ACTOS (id = sección donde empieza el acto).
  * La última palabra de cada título va en turquesa. */
 import { ritmo } from './laminas.js';
+import { rotulo } from './guia.js';
 import { dibujaViaje, createHilo } from './hilo.js';
 export const ACTOS=[
  {id:'s0',n:'I',es:'La idea',en:'The idea'},
@@ -81,12 +82,12 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  const v=el('ac-vis','<span>REC</span>');root.append(v);let tg=null,px=0,py=0,on=false,lt=0;const c={x:0,y:0,w:34,h:34};
  const SEL='a,button,.cd,.blk,.jfr';
  const step=now=>{vraf=0;if(!alive||!on)return;const dt=Math.min(100,lt?now-lt:16);lt=now;let w=34,h=34,x=px-17,y=py-17;
-  if(tg&&tg.isConnected){const r=tg.getBoundingClientRect();if(px>=r.left-2&&px<=r.right+2&&py>=r.top-2&&py<=r.bottom+2){w=r.width+12;h=r.height+12;x=r.left-6;y=r.top-6}else{tg=null;v.classList.remove('lock','rec')}}
+  if(tg&&tg.isConnected){const r=tg.getBoundingClientRect();if(px>=r.left-2&&px<=r.right+2&&py>=r.top-2&&py<=r.bottom+2){w=r.width+12;h=r.height+12;x=r.left-6;y=r.top-6}else{tg=null;v.classList.remove('lock','con')}}
   const k=1-Math.exp(-dt/60);c.x+=(x-c.x)*k;c.y+=(y-c.y)*k;c.w+=(w-c.w)*k;c.h+=(h-c.h)*k;
   v.style.transform='translate3d('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px,0)';v.style.width=c.w.toFixed(1)+'px';v.style.height=c.h.toFixed(1)+'px';
   if(tg||Math.abs(x-c.x)+Math.abs(y-c.y)+Math.abs(w-c.w)>.4)vraf=requestAnimationFrame(step);else lt=0};
  aw(root,'pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;if(!on){on=true;c.x=px-17;c.y=py-17;v.classList.add('on')}
-  const n=e.target.closest?e.target.closest(SEL):null;if(n!==tg){tg=n;v.classList.toggle('lock',!!n);v.classList.toggle('rec',!!n&&n.matches('.jfr'))}
+  const n=e.target.closest?e.target.closest(SEL):null;if(n!==tg){tg=n;v.classList.toggle('lock',!!n);const r=n?rotulo(n):'';v.classList.toggle('con',!!r);if(r)v.firstChild.textContent=r}
   if(!vraf)vraf=requestAnimationFrame(step)},{passive:true});
  aw(document.documentElement,'pointerleave',()=>{on=false;v.classList.remove('on')});
 }
