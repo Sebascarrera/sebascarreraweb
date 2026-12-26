@@ -59,10 +59,10 @@ B.innerHTML=`<div class="stage"><div class="grid"></div>
  <div class="jgm"><ul class="jgl" id="jgl">${GAMES.map((g,i)=>`<li${i?'':' class="on"'}><span class="jth"><img alt="" loading="lazy" src="${g.img}"></span><em>0${i+1}</em><b></b><p></p><div class="jmeta"><span class="jtag"></span><span class="jtag"></span></div><a class="jplay" ${g.url?`href="${g.url}" target="_blank" rel="noopener noreferrer"`:`href="${g.path}" data-go="${g.path}"`}></a></li>`).join('')}</ul>
   <div class="jcab" aria-hidden="true"><div class="jsc">${GAMES.map((g,i)=>`<img alt="" loading="lazy" src="${g.img}"${i?'':' class="on"'}>`).join('')}</div><div class="jbar"><span data-j="ready"></span><span id="jsco"></span></div></div></div></div>`;
 const vid=$('#jvid'),fr=$('#jfr'),cats=$$('#jcats .jcat'),lis=$$('#jgl li'),imgs=$$('.jsc img'),sco=$('#jsco');
-let aa=0,bb=0,score=0;
+let aa=0,bb=0,score=0;const NO=[0,1,2,4,3,5,6,7];/* orden del menú: Video IA va antes de Juega */
 function texts(){lang=document.documentElement.lang==='en'?'en':'es';const t=TX[lang];
  root.querySelectorAll('[data-j]').forEach(e=>{const v=t[e.dataset.j];if(v!=null)e.innerHTML=v});
- $$('#jl a').forEach((a,i)=>a.textContent=t.nav[[0,1,2,3,4,5,6][i]]);$$('#jmenu a').forEach((a,i)=>{a.querySelector('span').textContent=t.nav[i]});
+ $$('#jl a').forEach((a,i)=>a.textContent=t.nav[NO[i]]);$$('#jmenu a').forEach((a,i)=>{a.querySelector('span').textContent=t.nav[NO[i]]});
  $('#jm').setAttribute('aria-label',t.menu);
  cats.forEach((c,i)=>{const d=t.cats[i];c.querySelector('em').textContent=d[0];c.querySelector('b').textContent=d[1];c.querySelector('span').textContent=d[2]});
  lis.forEach((l,i)=>{const g=t.games[i];l.querySelector('b').innerHTML=g[0]+(g[1]?' <small class="jsub">'+g[1]+'</small>':'');l.querySelector('p').textContent=g[2];const tg=l.querySelectorAll('.jtag');tg[0].textContent=g[3];tg[1].textContent=g[4];l.querySelector('.jplay').textContent=g[5]+(GAMES[i].url?' ↗':' →')});
@@ -78,8 +78,8 @@ aw(document,'keydown',e=>{if(e.key==='Escape')tgm(false)});
 /* ---- navegación a los juegos sin recargar ---- */
 aw(root,'click',e=>{const a=e.target.closest('a[data-go]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();go&&go(a.dataset.go)});
 /* ---- scroll ---- */
-const pr=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
-const IDS=['s1','s2','s2a','s2b','s2c','s3','s4'];
+const pr=el=>{const r=el.getBoundingClientRect(),g=innerHeight*.42;/* espera a que la escena se abra */return clamp((-r.top-g)/(r.height-innerHeight-g))};
+const IDS=['s1','s2','s2a','s2c','s2b','s3','s4'];
 let loaded=false,userPaused=false;
 const jpl=$('#jpl'),jmt=$('#jmt');
 const playV=()=>{const r=vid.play();if(r&&r.catch)r.catch(()=>{})};

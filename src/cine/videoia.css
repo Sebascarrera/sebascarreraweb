@@ -1,5 +1,5 @@
 /* ===== Escena 06 Video con IA ===== */
-.cine #s2c{z-index:7;height:auto}
+.cine #s2c{z-index:6;height:auto}
 .cine #s2c .stage{position:relative;height:auto;overflow:hidden;padding:calc(112px + env(safe-area-inset-top,0px)) 0 calc(40svh + 56px)}
 .cine #s2c .top{position:absolute}
 .cine #s2c .sh{position:relative;left:auto;right:auto;top:auto;margin:0 var(--gutr) 22px var(--gut);font-size:clamp(28px,min(4.6vw,7svh),80px)}

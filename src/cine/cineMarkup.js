@@ -1,9 +1,9 @@
 // Marcado estático de la portada cinematográfica (contenido propio, sin entrada de usuario).
 export default `<nav>
  <a class="brand" href="#top" aria-label="Sebastián Carrera Moya"><i>JSCM</i><span class="lab" style="color:var(--fg)">Sebastián Carrera Moya</span></a>
- <div class="nr"><div class="jl" id="jl"><a href="#s1"></a><a href="#s2"></a><a href="#s2a"></a><a href="#s2b"></a><a href="#s2c"></a><a href="#s3"></a><a href="#s4"></a></div><div class="lang" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div><a class="cta" href="#fin" data-t="cta"></a><button class="jm" id="jm" aria-expanded="false" aria-controls="jmenu" aria-label="Menú"><i></i><i></i></button></div>
+ <div class="nr"><div class="jl" id="jl"><a href="#s1"></a><a href="#s2"></a><a href="#s2a"></a><a href="#s2c"></a><a href="#s2b"></a><a href="#s3"></a><a href="#s4"></a></div><div class="lang" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div><button class="sn" id="sn" type="button" aria-pressed="false"><i></i><i></i><i></i><i></i></button><a class="cta" href="#fin" data-t="cta"></a><button class="jm" id="jm" aria-expanded="false" aria-controls="jmenu" aria-label="Menú"><i></i><i></i></button></div>
 </nav>
-<div class="jmenu" id="jmenu"><a href="#s1"><small>01</small><span></span></a><a href="#s2"><small>03</small><span></span></a><a href="#s2a"><small>04</small><span></span></a><a href="#s2b"><small>05</small><span></span></a><a href="#s2c"><small>06</small><span></span></a><a href="#s3"><small>07</small><span></span></a><a href="#s4"><small>08</small><span></span></a><a href="#fin"><small>09</small><span></span></a></div>
+<div class="jmenu" id="jmenu"><a href="#s1"><small>01</small><span></span></a><a href="#s2"><small>03</small><span></span></a><a href="#s2a"><small>04</small><span></span></a><a href="#s2c"><small>05</small><span></span></a><a href="#s2b"><small>06</small><span></span></a><a href="#s3"><small>07</small><span></span></a><a href="#s4"><small>08</small><span></span></a><a href="#fin"><small>09</small><span></span></a></div>
 
 <main id="top">
 <section class="s0" id="s0" aria-label="Opening">
@@ -18,6 +18,8 @@ export default `<nav>
   <div class="hero-scr scr" id="hscr"><span class="lab" data-t="scroll"></span><i></i></div>
  </div>
 </section>
+
+<section class="s1r" id="s1r" aria-label="Three faces"></section>
 
 <section class="s1" id="s1" aria-label="What I create">
  <div class="stage">
@@ -35,19 +37,19 @@ export default `<nav>
  <div class="top"><span class="lab" id="cpl"></span></div>
  <div class="sch-wrap"><h2 class="sh disp" data-u="sch"></h2><p class="sc-d" data-u="scd"></p></div>
  <div class="cw" id="cw"><div class="ed"><div class="edh"><span class="tb" id="tbf">Home.jsx</span><div class="ph" id="ph"><i>IDEA</i><i>CODE</i><i>LIVE</i></div></div><pre id="code" aria-label="Code being typed"></pre><div class="term"><span id="st1"></span><span id="st2"></span></div></div>
- <div class="pvw"><div class="pv" id="pv" aria-hidden="true"><div class="pvb"><i></i><i></i><i></i><span>tuproyecto.com</span></div><div class="pbd"><div class="pn"><span class="lg"></span><a id="pa">Hablemos</a></div><h3 class="p1" id="p1"></h3><p class="pp" id="pp"></p><div class="pc"><div></div><div></div><div></div></div><span class="pb" id="pb">Hablemos</span><i class="cur"></i><span class="lv">● EN VIVO</span></div></div></div></div>
+ <div class="pvw"><div class="pv" id="pv" aria-hidden="true"><div class="pvb"><i></i><i></i><i></i><span>tuproyecto.com</span></div><div class="pbd"><div class="pn"><span class="lg"></span><a id="pa">Hablemos</a></div><h3 class="p1" id="p1"></h3><p class="pp" id="pp"></p><div class="pc"><div></div><div></div><div></div></div><span class="pb" id="pb">Hablemos</span><i class="cur"></i><span class="lv" id="pvv">● EN VIVO</span></div></div></div></div>
 </div></section>
 <section class="sx" id="s2" aria-label="Selected work"><div class="stage"><div class="grid"></div>
  <div class="top"><span class="lab" id="c2"></span></div>
  <div class="sch-wrap"><h2 class="sh disp" data-u="s2h"></h2><p class="sc-d" data-u="s2d"></p></div>
  <div class="trk" id="trk"></div><div class="bar"><i id="bar"></i></div></div></section>
 <section class="sx" id="s2a" aria-label="In action"></section>
-<section class="sx" id="s2b" aria-label="Play"></section>
 <section class="sx" id="s2c" aria-label="AI video"></section>
+<section class="sx" id="s2b" aria-label="Play"></section>
 <section class="sx" id="s3" aria-label="Process"><div class="stage"><div class="grid"></div>
  <div class="top"><span class="lab" id="c3"></span></div>
  <div class="sch-wrap"><h2 class="sh disp" data-u="s3h"></h2><p class="sc-d" data-u="s3d"></p></div>
- <div class="pr"><div class="pl" id="pl"><svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H1000" stroke="rgba(239,233,218,.14)" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path id="ppath" d="M0 45H1000" stroke="#00D4C8" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="pt" id="pt"></div></div></div></section>
+ <div class="pr"><div class="pl" id="pl"><svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H1000" stroke="rgba(239,233,218,.14)" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path id="ppath" d="M0 45H1000" stroke="#00D4C8" stroke-width="2.5" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="pt" id="pt"></div></div></div></section>
 <section class="sx" id="s4" aria-label="Career"><div class="stage"><div class="grid"></div><canvas class="rtc" aria-hidden="true"></canvas>
  <div class="top"><span class="lab" data-u="s4meta"></span></div>
  <div class="sch-wrap"><h2 class="sh disp" data-u="s4h"></h2><p class="sc-d" data-u="s4d"></p></div>

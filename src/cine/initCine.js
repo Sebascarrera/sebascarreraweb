@@ -4,13 +4,19 @@ import { createObra } from './obra.js';
 import { createRetrato } from './retrato.js';
 import { createJuega } from './juega.js';
 import { createVideoIA } from './videoia.js';
+import { createActos } from './actos.js';
+import { createRostros } from './rostros.js';
+import { createSonido } from './sonido.js';
 export function initCine(root,{i18n,work,go}){
 let alive=true;const _off=[];
+/* el idioma se fija antes de crear las escenas: así /en/ abre todo en inglés */
+const lang0=/^\/en(\/|$)/.test(location.pathname)?'en':((typeof localStorage!=='undefined'&&localStorage.getItem('language')==='en')?'en':'es');document.documentElement.lang=lang0;
 const aw=(t,e,f,o)=>{t.addEventListener(e,f,o);_off.push(()=>t.removeEventListener(e,f,o))};
 const obra=createObra(root,{i18n,work,aw});
 const retrato=createRetrato(root,{aw});
 const juega=createJuega(root,{aw,go});
 const vidia=createVideoIA(root);
+const rostros=createRostros(root,{aw});
 
 const $=s=>root.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=760;
@@ -28,7 +34,7 @@ const B={es:[['Productos digitales','Sitios web, plataformas y aplicaciones dise
  ['Interactive worlds','Games, gamification and immersive experiences people want to explore.','Colmena Route Game · Sprint Falabella · GoGo Racing','Fig. 02','World'],
  ['Creative development','Interfaces, motion and web experimentation: the detail that makes something feel different.','BOOST booth · FullStaff video','Fig. 03','Motion'],
  ['AI experiences','Avatars, automation and AI integration in real products.','Virtual AI presenter','Fig. 04','Network']]};
-let lang=/^\/en(\/|$)/.test(location.pathname)?'en':((typeof localStorage!=='undefined'&&localStorage.getItem('language')==='en')?'en':'es'),active=0;
+let lang=lang0,active=0;
 const blocks=$('#blocks');
 const fw=t=>{const i=t.indexOf(' ');return i<0?'<em>'+t+'</em>':'<em>'+t.slice(0,i)+'</em>'+t.slice(i)};
 function render(){
@@ -201,6 +207,7 @@ let tick=false,stT=0;aw(window,'scroll',()=>{if(!tick){tick=true;requestAnimatio
 aw(window,'resize',()=>{cwC=0;if(vz)leaveVz();sizeH();sizeV();upd()});
 new IntersectionObserver(en=>{vis1=en[0].isIntersecting},{threshold:0}).observe(s1);
 const Z=[-80,-34,0,64],BZ=[-460,-220,0,300],PD=1500;let boot=reduce?0:1,t0b=performance.now(),tX=0,tY=0,gX=0,gY=0,flatDone=false;
+aw(root,'prologo-fin',()=>{t0b=performance.now()});
 aw(window,'pointermove',e=>{gX=-(e.clientY/innerHeight-.5)*13;gY=(e.clientX/innerWidth-.5)*18;specEl.style.setProperty('--sx',(e.clientX/innerWidth*100)+'%');specEl.style.setProperty('--sy',(e.clientY/innerHeight*100)+'%')},{passive:true});
 function depth(now){const flat=clamp(p0/.05);if(!reduce)boot=Math.max(0,1-(now-t0b)/2200);const eb=Math.pow(boot,2.2);
  if(flat>=1){if(!flatDone){layers.forEach(l=>{l.style.transform='none';l.style.opacity=1});tiltEl.style.transform='none';flatDone=true}return}flatDone=false;
@@ -238,7 +245,7 @@ let lang=document.documentElement.lang==='en'?'en':'es',sel=new Set(),when=null;
 const $$=s=>root.querySelector(s);
 function r2(){const u=U[lang];lang=document.documentElement.lang==='en'?'en':'es';const t=U[lang];
  root.querySelectorAll('[data-u]').forEach(e=>{const v=t[e.dataset.u];if(v!=null)e.innerHTML=v});
- const AL={es:{s0:'Apertura',s1:'Qué creo',sc:'Del código a la realidad',s2:'Obra seleccionada',s2a:'En acción',s2b:'Juega',s2c:'Video con IA',s3:'Proceso',s4:'Trayectoria',fin:'Contacto'},en:{s0:'Opening',s1:'What I create',sc:'Code to reality',s2:'Selected work',s2a:'In action',s2b:'Play',s2c:'AI video',s3:'Process',s4:'Career',fin:'Contact'}}[lang];
+ const AL={es:{s0:'Apertura',s1r:'Tres rostros',s1:'Qué creo',sc:'Del código a la realidad',s2:'Obra seleccionada',s2a:'En acción',s2b:'Juega',s2c:'Video con IA',s3:'Proceso',s4:'Trayectoria',fin:'Contacto'},en:{s0:'Opening',s1r:'Three faces',s1:'What I create',sc:'Code to reality',s2:'Selected work',s2a:'In action',s2b:'Play',s2c:'AI video',s3:'Process',s4:'Career',fin:'Contact'}}[lang];
  Object.keys(AL).forEach(id=>{const el=root.querySelector('#'+id);if(el)el.setAttribute('aria-label',AL[id])});
  obra.render();
  $$('#pt').innerHTML=t.steps.map((s,i)=>`<div><span class="lab"><b>0${i+1}</b></span><h3 class="disp">${s[0]}</h3><p>${s[1]}</p></div>`).join('');
@@ -253,7 +260,7 @@ $$('#gn').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)ret
 $$('#gw').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const i=+b.dataset.i;when=when===i?null:i;[...$$('#gw').children].forEach((c,k)=>c.setAttribute('aria-pressed',when===k));msg()});
 aw(document,'click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const t=U[lang];const done=()=>{b.textContent=t.copied;setTimeout(()=>b.textContent=t.copy,1400)};try{navigator.clipboard.writeText(b.dataset.cp).then(done,()=>{})}catch(_){}});
 root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(r2,0)));
-const pr=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+const pr=el=>{const r=el.getBoundingClientRect(),g=el.id==='s4'?0:innerHeight*.42;/* espera a que la escena se abra */return clamp((-r.top-g)/(r.height-innerHeight-g))};
 function yrm(){const y0=$$('#yr');if(!y0)return;const p=reduce?1:clamp((innerHeight*.95-y0.getBoundingClientRect().top)/(innerHeight*.9)),y=Math.round(lerp(2010,new Date().getFullYear(),clamp(p/.85)));y0.firstChild.nodeValue=y;root.querySelectorAll('#st li').forEach(l=>l.classList.toggle('on',y>=+l.dataset.y))}
 function up(){if(reduce||mob()){yrm();return}const vh=innerHeight,vw=innerWidth;
  obra.update(pr($$('#s2')));
@@ -272,7 +279,7 @@ function lines(l){const T=L[l];return [[T.c0,'idea'],['',''],['export default fu
 const RX=/(\/\/.*|\/\*.*\*\/)|("[^"]*")|(&lt;\/?[A-Za-z]+|\/?&gt;)|\b(import|export|default|function|return|from|const)\b|(#[0-9A-Fa-f]{3,6}|\d+(?:vw|px)?)/g;
 const hl=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(RX,(m,c,st,tg,kw,nm)=>c?`<span class="c">${m}</span>`:st?`<span class="s">${m}</span>`:tg?`<span class="t">${m}</span>`:kw?`<span class="k">${m}</span>`:`<span class="n">${m}</span>`);
 let cur=-1,lastLang='';
-function setTexts(){const l=document.documentElement.lang==='en'?'en':'es',T=L[l];$('#p1').innerHTML=T.h[0]+'<br>'+T.h[1];$('#pp').textContent=T.pp;$('#pb').textContent=T.btn;$('#pa').textContent=T.btn;lastLang=l;cur=-1}
+function setTexts(){const l=document.documentElement.lang==='en'?'en':'es',T=L[l];$('#p1').innerHTML=T.h[0]+'<br>'+T.h[1];$('#pp').textContent=T.pp;$('#pb').textContent=T.btn;$('#pa').textContent=T.btn;$('#pvv').textContent=l==='en'?'● LIVE':'● EN VIVO';lastLang=l;cur=-1}
 function paint(p){const l=document.documentElement.lang==='en'?'en':'es';if(l!==lastLang)setTexts();const LN=lines(l),full=LN.map(x=>x[0]).join('\n'),total=full.length,n=Math.round(p*total);
  if(n===cur)return;cur=n;let acc=0,out='',keys=[],caretLine=0,cc=0,file='Home.jsx',phase=0;
  LN.forEach((ln,i)=>{const len=ln[0].length,start=acc,end=acc+len;acc=end+1;
@@ -284,11 +291,13 @@ function paint(p){const l=document.documentElement.lang==='en'?'en':'es';if(l!==
  root.querySelectorAll('#ph i').forEach((e,i)=>e.classList.toggle('on',i===phase));
  $('#cpl').textContent=['01 · '+(l==='es'?'IDEA':'IDEA'),'02 · '+(l==='es'?'CÓDIGO':'CODE'),'03 · '+(l==='es'?'REALIDAD':'REALITY')][phase];
  $('#st1').textContent=`Ln ${caretLine+1}, Col ${cc+1} · JSX`;$('#st2').innerHTML=live?`<b>✓</b> build 1.2s · ${L[l].ok}`:Math.round(p*100)+'%'}
-function up(){const s=$('#sc');if(reduceM){paint(1);return}const r=s.getBoundingClientRect();paint(clamp(-r.top/(r.height-innerHeight)/.82))}
+function up(){const s=$('#sc');if(reduceM){paint(1);return}const r=s.getBoundingClientRect(),g=mobM()?0:innerHeight*.42;paint(clamp((-r.top-g)/(r.height-innerHeight-g)/.82))}
 aw(window,'scroll',()=>requestAnimationFrame(up),{passive:true});aw(window,'resize',up);
 root.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{setTexts();up()},0)));
 setTexts();up();
 })();
 
-return ()=>{alive=false;try{rzRO&&rzRO.disconnect()}catch(_e){}retrato.stop();juega.stop();vidia.stop();_off.forEach(f=>f());root.classList.remove('calm')};
+const sonido=createSonido(root,{aw});
+const actos=createActos(root,{aw});/* al final: necesita el idioma ya resuelto */
+return ()=>{alive=false;try{rzRO&&rzRO.disconnect()}catch(_e){}retrato.stop();juega.stop();vidia.stop();actos.stop();rostros.stop();sonido.stop();_off.forEach(f=>f());root.classList.remove('calm','en-acto')};
 }

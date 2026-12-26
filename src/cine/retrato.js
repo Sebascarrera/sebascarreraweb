@@ -41,7 +41,8 @@ function draw(t){if(!loaded||!W)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clear
  if(settle>0&&!reduce){const sy=L.y0+((t/2600)%1)*ROWS*L.ch,gr=cx.createLinearGradient(0,sy-30,0,sy+30);gr.addColorStop(0,'rgba(0,212,200,0)');gr.addColorStop(.5,'rgba(0,212,200,'+(.12*settle)+')');gr.addColorStop(1,'rgba(0,212,200,0)');cx.fillStyle=gr;cx.fillRect(L.x0,sy-30,COLS*L.cw,60)}}
 let tk=false;aw(window,'scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;update()})}},{passive:true});
 aw(window,'resize',()=>{size();update();if(reduce)draw(0)});
-function loop(t){if(!alive)return;if(vis&&!reduce)draw(t);requestAnimationFrame(loop)}
+let ud=0;/* móvil: 30 cuadros por segundo */
+function loop(t){if(!alive)return;if(innerWidth<=760&&t-ud<30){requestAnimationFrame(loop);return}ud=t;if(vis&&!reduce&&!root.classList.contains('en-acto'))draw(t);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 return{stop(){alive=false}};
 }

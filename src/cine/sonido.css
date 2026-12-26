@@ -1,0 +1,14 @@
+/* ===== Sonido: botón y pulso visual ===== */
+.cine .sn{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;width:38px;height:34px;padding:0;border:1px solid var(--line);border-radius:999px;background:rgba(17,17,17,.6);cursor:pointer;--n:.3;transition:border-color .2s}
+.cine .sn::after{content:"";position:absolute;inset:-6px -4px}
+.cine .sn i{width:2.5px;height:14px;border-radius:2px;background:var(--mut);transform:scaleY(.5);transition:background-color .2s}
+.cine .sn:hover{border-color:var(--acc)}
+.cine .sn::before{content:"";position:absolute;left:9px;right:9px;top:50%;height:1.5px;background:var(--fg);transform:rotate(-32deg)}
+.cine .sn[aria-pressed=true]{border-color:var(--acc)}
+.cine .sn[aria-pressed=true]::before{display:none}
+.cine .sn[aria-pressed=true] i{background:var(--acc);transform:scaleY(calc(.2 + var(--n)*.8))}
+.cine .sn[aria-pressed=true] i:nth-child(odd){transform:scaleY(calc(.15 + var(--n)*.5))}
+.cine .ac-card .ac-in b{transform:scale(calc(1 + var(--golpe,0)*.035));text-shadow:calc(var(--golpe,0)*5px) 0 0 rgba(255,107,94,calc(var(--golpe,0)*.6)),calc(var(--golpe,0)*-5px) 0 0 rgba(74,168,255,calc(var(--golpe,0)*.6))}
+.cine .ac-pro button.ps{bottom:calc(4svh + 60px + env(safe-area-inset-bottom,0px));border:1px solid var(--acc);border-radius:999px;padding:0 24px;color:var(--acc)}
+@media(hover:hover){.cine .ac-pro button.ps:hover{background:var(--acc);color:#0B0F0C}}
+@media(max-width:760px){.cine .sn{position:fixed;z-index:18;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;background:rgba(17,17,17,.82)}}

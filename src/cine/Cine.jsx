@@ -8,6 +8,9 @@ import './Cine.css';
 import './juega.css';
 import './videoia.css';
 import './imperia.css';
+import './actos.css';
+import './rostros.css';
+import './sonido.css';
 
 const HTML = { __html: markup };
 
